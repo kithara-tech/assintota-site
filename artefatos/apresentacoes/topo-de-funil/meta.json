@@ -1,0 +1,24 @@
+{
+  "titulo": "Assíntota — Apresentação de topo de funil",
+  "tipo": "slides",
+  "url": "https://claude.ai/artifact/7ZjPMESzmVw29PdcR9CG5h",
+  "atualizado": "2026-11-15",
+  "categoria": "apresentacoes",
+  "resumo": "Apresentação institucional de primeira call (nov/2026) voltada à indústria química: quem somos, sócios, trajetória, gargalos, quatro frentes de otimização, método, ganhos (ainda em branco) e prova social do Operação Marítimo, fechando com convite para conversa de 30 minutos.",
+  "arquivos": [
+    "project/deck.css",
+    "project/deck.json",
+    "project/slides/cover.html",
+    "project/slides/equipe.html",
+    "project/slides/fazemos.html",
+    "project/slides/geramos.html",
+    "project/slides/metodo.html",
+    "project/slides/problema.html",
+    "project/slides/prova.html",
+    "project/slides/proximo.html",
+    "project/slides/quem.html",
+    "project/slides/trajetoria.html",
+    "roteiro.md"
+  ],
+  "slides": 10
+}

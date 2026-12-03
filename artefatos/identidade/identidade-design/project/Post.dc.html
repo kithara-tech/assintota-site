@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Assíntota — Post de lançamento</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#4B1C46}a:hover{color:#2E3033}
+</style>
+</helmet>
+<div style="width: 1080px; height: 1080px; box-sizing: border-box; background: #F2EFE6; padding: 80px; display: flex; flex-direction: column; justify-content: space-between; font-family: 'Manrope', sans-serif; color: #2E3033">
+  <div style="display: flex; flex-direction: column; gap: 20px">
+    <span style="font-family: 'IBM Plex Mono', monospace; font-size: 22px; color: #5B4BB0">lim f(x) = L</span>
+    <h1 style="margin: 0; font-size: 84px; line-height: 1.02; font-weight: 800; letter-spacing: -0.03em; color: #4B1C46">O ótimo é uma assíntota.</h1>
+    <p style="margin: 0; font-size: 26px; line-height: 1.45; color: #3A3D40; max-width: 820px">Ninguém chega nele. Mas toda operação pode chegar mais perto, um ciclo de cada vez.</p>
+  </div>
+
+  <svg viewBox="0 0 920 420" width="920" height="420" role="img" aria-label="Curva de custo que desce a cada etapa — planilha, modelo, piloto, escala — e se aproxima da reta do ótimo">
+    <line x1="40" y1="20" x2="40" y2="380" stroke="#3A3D40" stroke-width="2"></line>
+    <line x1="40" y1="380" x2="900" y2="380" stroke="#3A3D40" stroke-width="2"></line>
+    <line x1="40" y1="300" x2="900" y2="300" stroke="#6F6C66" stroke-width="2" stroke-dasharray="10 8"></line>
+    <text x="900" y="290" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="18" fill="#5E5B55">ótimo teórico</text>
+    <path d="M60,40 C 220,200 420,268 880,294" fill="none" stroke="#4B1C46" stroke-width="6" stroke-linecap="round"></path>
+    <circle cx="80" cy="60" r="11" fill="#4B1C46"></circle>
+    <circle cx="260" cy="210" r="11" fill="#4B1C46"></circle>
+    <circle cx="500" cy="268" r="11" fill="#9D8FDB"></circle>
+    <circle cx="780" cy="289" r="11" fill="#9D8FDB"></circle>
+    <text x="104" y="66" font-family="Manrope, sans-serif" font-weight="700" font-size="22" fill="#3A3D40">planilha</text>
+    <text x="284" y="200" font-family="Manrope, sans-serif" font-weight="700" font-size="22" fill="#3A3D40">modelo</text>
+    <text x="500" y="244" text-anchor="middle" font-family="Manrope, sans-serif" font-weight="700" font-size="22" fill="#3A3D40">piloto</text>
+    <text x="780" y="264" text-anchor="middle" font-family="Manrope, sans-serif" font-weight="700" font-size="22" fill="#3A3D40">escala</text>
+    <text x="52" y="410" font-family="IBM Plex Mono, monospace" font-size="16" fill="#5E5B55">ciclos de melhoria →</text>
+    <text x="30" y="30" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="16" fill="#5E5B55" transform="rotate(-90 30 30)">custo</text>
+  </svg>
+
+  <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #CFCAC0; padding-top: 28px">
+    <span style="font-size: 32px; font-weight: 700; letter-spacing: -0.02em; color: #3A3D40">assíntota</span>
+    <span style="font-family: 'IBM Plex Mono', monospace; font-size: 20px; color: #3A3D40">do modelo ao chão de fábrica</span>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1080,"height":1080}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Assíntota — Convergência</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#3E4A5A}a:hover{color:#0F1B2D}
+</style>
+</helmet>
+<div style="width: 640px; height: 640px; box-sizing: border-box; background: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 36px; font-family: 'Sora', sans-serif; color: #0F1B2D">
+<div style="position: relative; height: 150px; display: flex; flex-direction: row; align-items: flex-end; font-size: 80px; font-weight: 600; letter-spacing: -2px" role="img" aria-label="assíntota">
+<div style="position: absolute; top: 30px; left: -16px; right: -16px; border-top: 3px dashed {{accent}}"></div>
+<span style="display: inline-block; line-height: 1; transform: translateY(0px)" aria-hidden="true">a</span>
+<span style="display: inline-block; line-height: 1; transform: translateY(-12.4px)" aria-hidden="true">s</span>
+<span style="display: inline-block; line-height: 1; transform: translateY(-20.3px)" aria-hidden="true">s</span>
+<span style="display: inline-block; line-height: 1; transform: translateY(-25.3px)" aria-hidden="true">í</span>
+<span style="display: inline-block; line-height: 1; transform: translateY(-28.5px)" aria-hidden="true">n</span>
+<span style="display: inline-block; line-height: 1; transform: translateY(-30.5px)" aria-hidden="true">t</span>
+<span style="display: inline-block; line-height: 1; transform: translateY(-31.8px)" aria-hidden="true">o</span>
+<span style="display: inline-block; line-height: 1; transform: translateY(-32.6px)" aria-hidden="true">t</span>
+<span style="display: inline-block; line-height: 1; transform: translateY(-33.1px)" aria-hidden="true">a</span>
+</div>
+<div style="font-family: 'IBM Plex Mono', monospace; font-size: 14px; color: #3E4A5A; letter-spacing: 0.5px">Até onde a física deixa.</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#138A7E","options":["#138A7E","#2F5BEA","#E0662B","#0F1B2D"]},"$preview":{"width":640,"height":640}}'>
+class Component extends DCLogic {
+renderVals() {
+return { accent: this.props.accent ?? '#138A7E' };
+}
+}
+</script>
+</body>
+</html>

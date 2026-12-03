@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Assíntota — Teste de redução</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,500&amp;family=IBM+Plex+Mono:wght@400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#5B2A86}a:hover{color:#231A30}
+</style>
+</helmet>
+<div style="width: 880px; height: 560px; box-sizing: border-box; background: #F2EEE7; padding: 48px; display: flex; flex-direction: column; gap: 32px; font-family: 'IBM Plex Mono', monospace; color: #231A30">
+<h1 style="margin: 0; font-family: 'DM Sans', sans-serif; font-weight: 500; font-size: 28px; letter-spacing: -0.5px">Como cada símbolo sobrevive pequeno</h1>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px">
+
+<div style="display: flex; flex-direction: column; gap: 16px">
+<p style="margin: 0; font-size: 14px">A · Vale</p>
+<div style="display: flex; gap: 12px">
+<div style="width: 112px; height: 112px; border-radius: 22px; background: #FFFFFF; display: flex; align-items: center; justify-content: center">
+<svg width="84" height="84" viewBox="0 0 100 100" aria-hidden="true"><line x1="8" y1="30" x2="92" y2="30" stroke="#231A30" stroke-width="2" stroke-dasharray="5 5"></line><path d="M14 30 C 24 60, 38 72, 50 72 C 66 72, 76 44, 92 34" fill="none" stroke="{{accent}}" stroke-width="7" stroke-linecap="round"></path><circle cx="14" cy="30" r="6" fill="{{accent}}"></circle></svg>
+</div>
+<div style="width: 112px; height: 112px; border-radius: 22px; background: #231A30; display: flex; align-items: center; justify-content: center">
+<svg width="84" height="84" viewBox="0 0 100 100" aria-hidden="true"><line x1="8" y1="30" x2="92" y2="30" stroke="#F2EEE7" stroke-width="2" stroke-dasharray="5 5"></line><path d="M14 30 C 24 60, 38 72, 50 72 C 66 72, 76 44, 92 34" fill="none" stroke="#C9A8EB" stroke-width="7" stroke-linecap="round"></path><circle cx="14" cy="30" r="6" fill="#C9A8EB"></circle></svg>
+</div>
+</div>
+<div style="display: flex; gap: 16px; align-items: flex-end">
+<svg width="48" height="48" viewBox="0 0 100 100" aria-hidden="true"><line x1="8" y1="30" x2="92" y2="30" stroke="#231A30" stroke-width="3" stroke-dasharray="6 6"></line><path d="M14 30 C 24 60, 38 72, 50 72 C 66 72, 76 44, 92 34" fill="none" stroke="{{accent}}" stroke-width="9" stroke-linecap="round"></path></svg>
+<svg width="32" height="32" viewBox="0 0 100 100" aria-hidden="true"><line x1="8" y1="30" x2="92" y2="30" stroke="#231A30" stroke-width="4" stroke-dasharray="8 8"></line><path d="M14 30 C 24 60, 38 72, 50 72 C 66 72, 76 44, 92 34" fill="none" stroke="{{accent}}" stroke-width="11" stroke-linecap="round"></path></svg>
+<svg width="16" height="16" viewBox="0 0 100 100" aria-hidden="true"><line x1="8" y1="30" x2="92" y2="30" stroke="#231A30" stroke-width="6" stroke-dasharray="12 12"></line><path d="M14 30 C 24 60, 38 72, 50 72 C 66 72, 76 44, 92 34" fill="none" stroke="{{accent}}" stroke-width="14" stroke-linecap="round"></path></svg>
+</div>
+<p style="margin: 0; font-size: 13px; line-height: 1.5">48 · 32 · 16 px</p>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 16px">
+<p style="margin: 0; font-size: 14px">B · Hipérbole</p>
+<div style="display: flex; gap: 12px">
+<div style="width: 112px; height: 112px; border-radius: 22px; background: #FFFFFF; display: flex; align-items: center; justify-content: center">
+<svg width="84" height="84" viewBox="0 0 100 100" aria-hidden="true"><line x1="22" y1="6" x2="22" y2="94" stroke="#231A30" stroke-width="2" stroke-dasharray="5 5"></line><line x1="6" y1="78" x2="94" y2="78" stroke="#231A30" stroke-width="2" stroke-dasharray="5 5"></line><polyline points="30,16 32,30 36,44 42,54 52,62 67,67 90,71" fill="none" stroke="{{accent}}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"></polyline></svg>
+</div>
+<div style="width: 112px; height: 112px; border-radius: 22px; background: #231A30; display: flex; align-items: center; justify-content: center">
+<svg width="84" height="84" viewBox="0 0 100 100" aria-hidden="true"><line x1="22" y1="6" x2="22" y2="94" stroke="#F2EEE7" stroke-width="2" stroke-dasharray="5 5"></line><line x1="6" y1="78" x2="94" y2="78" stroke="#F2EEE7" stroke-width="2" stroke-dasharray="5 5"></line><polyline points="30,16 32,30 36,44 42,54 52,62 67,67 90,71" fill="none" stroke="#C9A8EB" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"></polyline></svg>
+</div>
+</div>
+<div style="display: flex; gap: 16px; align-items: flex-end">
+<svg width="48" height="48" viewBox="0 0 100 100" aria-hidden="true"><line x1="22" y1="6" x2="22" y2="94" stroke="#231A30" stroke-width="3" stroke-dasharray="6 6"></line><line x1="6" y1="78" x2="94" y2="78" stroke="#231A30" stroke-width="3" stroke-dasharray="6 6"></line><polyline points="30,16 32,30 36,44 42,54 52,62 67,67 90,71" fill="none" stroke="{{accent}}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"></polyline></svg>
+<svg width="32" height="32" viewBox="0 0 100 100" aria-hidden="true"><line x1="22" y1="6" x2="22" y2="94" stroke="#231A30" stroke-width="4" stroke-dasharray="8 8"></line><line x1="6" y1="78" x2="94" y2="78" stroke="#231A30" stroke-width="4" stroke-dasharray="8 8"></line><polyline points="30,16 32,30 36,44 42,54 52,62 67,67 90,71" fill="none" stroke="{{accent}}" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"></polyline></svg>
+<svg width="16" height="16" viewBox="0 0 100 100" aria-hidden="true"><line x1="22" y1="6" x2="22" y2="94" stroke="#231A30" stroke-width="6" stroke-dasharray="12 12"></line><line x1="6" y1="78" x2="94" y2="78" stroke="#231A30" stroke-width="6" stroke-dasharray="12 12"></line><polyline points="30,16 32,30 36,44 42,54 52,62 67,67 90,71" fill="none" stroke="{{accent}}" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"></polyline></svg>
+</div>
+<p style="margin: 0; font-size: 13px; line-height: 1.5">48 · 32 · 16 px</p>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 16px">
+<p style="margin: 0; font-size: 14px">E · Contínuo → discreto</p>
+<div style="display: flex; gap: 12px">
+<div style="width: 112px; height: 112px; border-radius: 22px; background: #FFFFFF; display: flex; align-items: center; justify-content: center">
+<svg width="84" height="84" viewBox="0 0 100 100" aria-hidden="true"><line x1="6" y1="26" x2="94" y2="26" stroke="#231A30" stroke-width="2" stroke-dasharray="5 5"></line><path d="M12 26 C 18 50, 28 66, 40 66 H 50 V 48 H 60 V 38 H 70 V 32 H 80 V 29 H 92" fill="none" stroke="{{accent}}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+</div>
+<div style="width: 112px; height: 112px; border-radius: 22px; background: #231A30; display: flex; align-items: center; justify-content: center">
+<svg width="84" height="84" viewBox="0 0 100 100" aria-hidden="true"><line x1="6" y1="26" x2="94" y2="26" stroke="#F2EEE7" stroke-width="2" stroke-dasharray="5 5"></line><path d="M12 26 C 18 50, 28 66, 40 66 H 50 V 48 H 60 V 38 H 70 V 32 H 80 V 29 H 92" fill="none" stroke="#C9A8EB" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+</div>
+</div>
+<div style="display: flex; gap: 16px; align-items: flex-end">
+<svg width="48" height="48" viewBox="0 0 100 100" aria-hidden="true"><line x1="6" y1="26" x2="94" y2="26" stroke="#231A30" stroke-width="3" stroke-dasharray="6 6"></line><path d="M12 26 C 18 50, 28 66, 40 66 H 50 V 48 H 60 V 38 H 70 V 32 H 80 V 29 H 92" fill="none" stroke="{{accent}}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<svg width="32" height="32" viewBox="0 0 100 100" aria-hidden="true"><line x1="6" y1="26" x2="94" y2="26" stroke="#231A30" stroke-width="4" stroke-dasharray="8 8"></line><path d="M12 26 C 18 50, 28 66, 40 66 H 50 V 48 H 60 V 38 H 70 V 32 H 80 V 29 H 92" fill="none" stroke="{{accent}}" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<svg width="16" height="16" viewBox="0 0 100 100" aria-hidden="true"><line x1="6" y1="26" x2="94" y2="26" stroke="#231A30" stroke-width="6" stroke-dasharray="12 12"></line><path d="M12 26 C 18 50, 28 66, 40 66 H 50 V 48 H 60 V 38 H 70 V 32 H 80 V 29 H 92" fill="none" stroke="{{accent}}" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+</div>
+<p style="margin: 0; font-size: 13px; line-height: 1.5">48 · 32 · 16 px</p>
+</div>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#5B2A86","options":["#5B2A86","#3A78B5","#231A30"]},"$preview":{"width":880,"height":560}}'>
+class Component extends DCLogic {
+renderVals() {
+return { accent: this.props.accent ?? '#5B2A86' };
+}
+}
+</script>
+</body>
+</html>

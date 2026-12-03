@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Assíntota — Capa de proposta</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#4B1C46}a:hover{color:#2E3033}
+</style>
+</helmet>
+<div style="width: 794px; height: 1123px; box-sizing: border-box; background: #F2EFE6; padding: 72px 64px; display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden; font-family: 'Manrope', sans-serif; color: #2E3033">
+  <svg viewBox="0 0 794 1123" width="794" height="1123" aria-hidden="true" style="position: absolute; left: 0; top: 0">
+    <line x1="0" y1="420" x2="794" y2="420" stroke="#6F6C66" stroke-width="1.5" stroke-dasharray="8 8"></line>
+    <line x1="0" y1="780" x2="794" y2="780" stroke="#6F6C66" stroke-width="1.5" stroke-dasharray="8 8"></line>
+    <path d="M64,250 C 180,370 360,410 794,414" fill="none" stroke="#4B1C46" stroke-width="5" stroke-linecap="round"></path>
+    <circle cx="64" cy="250" r="9" fill="#4B1C46"></circle>
+    <path d="M0,786 C 440,786 600,800 730,940" fill="none" stroke="#9D8FDB" stroke-width="5" stroke-linecap="round"></path>
+    <circle cx="730" cy="940" r="9" fill="#9D8FDB"></circle>
+  </svg>
+
+  <div style="display: flex; justify-content: space-between; align-items: baseline; position: relative">
+    <span style="font-size: 26px; font-weight: 700; letter-spacing: -0.02em; color: #3A3D40">assíntota</span>
+    <span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #5E5B55">confidencial</span>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 18px; position: relative; margin-top: 40px">
+    <span style="font-family: 'IBM Plex Mono', monospace; font-size: 15px; color: #5B4BB0">proposta técnica e comercial</span>
+    <span style="font-size: 50px; line-height: 1.05; font-weight: 800; letter-spacing: -0.03em; color: #4B1C46">[Título do projeto]</span>
+    <span style="font-size: 20px; line-height: 1.5; color: #3A3D40">Preparada para [Cliente] · [Área / planta]</span>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; border-top: 1px solid #CFCAC0; padding-top: 22px; font-size: 13px; line-height: 1.5; position: relative">
+    <div style="display: flex; flex-direction: column; gap: 4px">
+      <span style="font-family: 'IBM Plex Mono', monospace; color: #5E5B55">data</span>
+      <span style="color: #3A3D40">[dd/mm/aaaa]</span>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 4px">
+      <span style="font-family: 'IBM Plex Mono', monospace; color: #5E5B55">versão</span>
+      <span style="color: #3A3D40">[v1.0]</span>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 4px">
+      <span style="font-family: 'IBM Plex Mono', monospace; color: #5E5B55">contato</span>
+      <span style="color: #3A3D40">[email@dominio]</span>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":794,"height":1123}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

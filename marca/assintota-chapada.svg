@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="Assíntota — do modelo ao chão de fábrica">
+  <rect width="640" height="360" fill="#1C3D8C"/>
+  <line x1="24" y1="118" x2="616" y2="118" stroke="#F3F1EC" stroke-width="2" stroke-dasharray="8 8" stroke-opacity="0.55"/>
+  <line x1="24" y1="246" x2="616" y2="246" stroke="#F3F1EC" stroke-width="2" stroke-dasharray="8 8" stroke-opacity="0.55"/>
+  <path d="M24,22 C 110,92 240,108 616,110" fill="none" stroke="#F3F1EC" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="24" cy="22" r="9" fill="#F3F1EC"/>
+  <path d="M24,254 C 400,254 520,262 616,338" fill="none" stroke="#F3F1EC" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="616" cy="338" r="9" fill="#F3F1EC"/>
+  <text x="320" y="196" text-anchor="middle" font-family="Manrope, &apos;Helvetica Neue&apos;, Arial, sans-serif" font-weight="700" font-size="80" letter-spacing="-2" fill="#F3F1EC">assíntota</text>
+  <text x="320" y="230" text-anchor="middle" font-family="&apos;IBM Plex Mono&apos;, ui-monospace, Menlo, monospace" font-size="19" fill="#F3F1EC">do modelo ao chão de fábrica</text>
+</svg>

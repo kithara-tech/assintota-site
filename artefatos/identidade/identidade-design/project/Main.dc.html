@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Assíntota — Conceito</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#4B1C46}a:hover{color:#2E3033}
+</style>
+</helmet>
+<div style="width: 1440px; height: 810px; box-sizing: border-box; background: #F2EFE6; padding: 64px 88px; display: flex; flex-direction: column; justify-content: space-between; font-family: 'Manrope', sans-serif; color: #2E3033">
+  <div style="display: flex; justify-content: space-between; font-family: 'IBM Plex Mono', monospace; font-size: 14px; letter-spacing: 0.04em; color: #5E5B55">
+    <span>assíntota / sistema de identidade · v0.1</span>
+    <span>01 — conceito</span>
+  </div>
+
+  <div style="display: grid; grid-template-columns: 640px 1fr; gap: 88px; align-items: center">
+    <svg viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="Logo Assíntota: duas curvas que se aproximam de duas retas tracejadas, com o nome ao centro">
+      <line x1="24" y1="118" x2="616" y2="118" stroke="#6F6C66" stroke-width="2" stroke-dasharray="8 8"></line>
+      <line x1="24" y1="246" x2="616" y2="246" stroke="#6F6C66" stroke-width="2" stroke-dasharray="8 8"></line>
+      <path d="M24,22 C 110,92 240,108 616,110" fill="none" stroke="#4B1C46" stroke-width="5" stroke-linecap="round"></path>
+      <circle cx="24" cy="22" r="8" fill="#4B1C46"></circle>
+      <path d="M24,254 C 400,254 520,262 616,338" fill="none" stroke="#9D8FDB" stroke-width="5" stroke-linecap="round"></path>
+      <circle cx="616" cy="338" r="8" fill="#9D8FDB"></circle>
+      <text x="320" y="196" text-anchor="middle" font-family="Manrope, sans-serif" font-weight="700" font-size="80" letter-spacing="-1" fill="#3A3D40">assíntota</text>
+      <text x="320" y="230" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="19" fill="#3A3D40">do modelo ao chão de fábrica</text>
+    </svg>
+    <div style="display: flex; flex-direction: column; gap: 24px">
+      <h1 style="margin: 0; font-size: 52px; line-height: 1.08; font-weight: 700; letter-spacing: -0.02em; color: #4B1C46">Para todo ε &gt; 0, existe uma decisão melhor.</h1>
+      <p style="margin: 0; font-size: 19px; line-height: 1.55; color: #3A3D40">Uma assíntota é a reta da qual a curva se aproxima tanto quanto se queira. A de cima é o modelo, a de baixo é a operação. A Assíntota trabalha no espaço entre as duas: levar a matemática até o chão de fábrica, e trazer o chão de fábrica de volta para o modelo.</p>
+    </div>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px; border-top: 1px solid #CFCAC0; padding-top: 28px">
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #5B4BB0">curva ameixa</span>
+      <span style="font-size: 17px; font-weight: 600">O modelo desce da teoria</span>
+      <span style="font-size: 15px; line-height: 1.5; color: #5E5B55">Otimização, ML e dados: começa abstrato e converge para o que a fábrica consegue executar.</span>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #5B4BB0">curva lavanda</span>
+      <span style="font-size: 17px; font-weight: 600">A operação puxa para o real</span>
+      <span style="font-size: 15px; line-height: 1.5; color: #5E5B55">Restrições de turno, máquina e gente: o dado do chão que corrige o modelo.</span>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #5B4BB0">linhas tracejadas</span>
+      <span style="font-size: 17px; font-weight: 600">O ótimo como direção</span>
+      <span style="font-size: 15px; line-height: 1.5; color: #5E5B55">Não prometemos o ótimo absoluto; prometemos chegar cada vez mais perto dele, de forma mensurável.</span>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":810}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

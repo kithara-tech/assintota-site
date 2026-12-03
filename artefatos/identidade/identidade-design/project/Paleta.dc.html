@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Assíntota — Cor e tipografia</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#4B1C46}a:hover{color:#2E3033}
+</style>
+</helmet>
+<div style="width: 1440px; height: 900px; box-sizing: border-box; background: #F2EFE6; padding: 56px 72px; display: flex; flex-direction: column; gap: 32px; font-family: 'Manrope', sans-serif; color: #2E3033">
+  <div style="display: flex; justify-content: space-between; align-items: baseline">
+    <h2 style="margin: 0; font-size: 32px; font-weight: 700; letter-spacing: -0.01em">Cor e tipografia</h2>
+    <span style="font-family: 'IBM Plex Mono', monospace; font-size: 14px; color: #5E5B55">03 — fundamentos</span>
+  </div>
+
+  <div style="display: grid; grid-template-columns: 1.15fr 1fr; gap: 56px; flex-grow: 1">
+    <div style="display: flex; flex-direction: column; gap: 14px">
+      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #5E5B55">paleta</span>
+      <div style="display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 14px; flex-grow: 1">
+        <div style="background: #4B1C46; border-radius: 12px; padding: 22px; display: flex; flex-direction: column; justify-content: flex-end; gap: 4px; color: #F2EFE6">
+          <span style="font-size: 20px; font-weight: 700">Ameixa</span>
+          <span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px">#4B1C46 · curva do modelo, títulos</span>
+        </div>
+        <div style="background: #9D8FDB; border-radius: 12px; padding: 22px; display: flex; flex-direction: column; justify-content: flex-end; gap: 4px; color: #1C1520">
+          <span style="font-size: 20px; font-weight: 700">Lavanda</span>
+          <span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px">#9D8FDB · curva da operação</span>
+        </div>
+        <div style="background: #5B4BB0; border-radius: 12px; padding: 22px; display: flex; flex-direction: column; justify-content: flex-end; gap: 4px; color: #FFFFFF">
+          <span style="font-size: 20px; font-weight: 700">Índigo</span>
+          <span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px">#5B4BB0 · lavanda para texto e links</span>
+        </div>
+        <div style="background: #F2EFE6; border: 1px solid #CFCAC0; border-radius: 12px; padding: 22px; display: flex; flex-direction: column; justify-content: flex-end; gap: 4px">
+          <span style="font-size: 20px; font-weight: 700">Papel</span>
+          <span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px">#F2EFE6 · fundo padrão</span>
+        </div>
+        <div style="background: #3A3D40; border-radius: 12px; padding: 22px; display: flex; flex-direction: column; justify-content: flex-end; gap: 4px; color: #F2EFE6">
+          <span style="font-size: 20px; font-weight: 700">Grafite</span>
+          <span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px">#3A3D40 · texto, nome</span>
+        </div>
+        <div style="background: #1C1520; border-radius: 12px; padding: 22px; display: flex; flex-direction: column; justify-content: flex-end; gap: 4px; color: #F2EFE6">
+          <span style="font-size: 20px; font-weight: 700">Noite</span>
+          <span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px">#1C1520 · fundo escuro</span>
+        </div>
+      </div>
+      <div style="display: flex; height: 14px; border-radius: 7px; overflow: hidden">
+        <div style="flex: 60; background: #F2EFE6; border: 1px solid #CFCAC0"></div>
+        <div style="flex: 22; background: #3A3D40"></div>
+        <div style="flex: 10; background: #4B1C46"></div>
+        <div style="flex: 6; background: #9D8FDB"></div>
+        <div style="flex: 2; background: #5B4BB0"></div>
+      </div>
+      <span style="font-size: 14px; line-height: 1.5; color: #3A3D40">Proporção de uso: muito papel, grafite para ler, ameixa e lavanda só onde a curva aparece. A lavanda não passa contraste como texto sobre o papel; para texto, use o índigo.</span>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 24px">
+      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #5E5B55">tipografia</span>
+      <div style="display: flex; flex-direction: column; gap: 6px; border-bottom: 1px solid #CFCAC0; padding-bottom: 22px">
+        <div style="display: flex; align-items: baseline; justify-content: space-between">
+          <span style="font-size: 96px; line-height: 1; font-weight: 700; letter-spacing: -0.03em; color: #3A3D40">Aa</span>
+          <span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #5E5B55">Manrope · 400–800</span>
+        </div>
+        <span style="font-size: 15px; color: #3A3D40">Nome, títulos e texto corrido. Geométrica, legível, com acento bem resolvido no “í”.</span>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 6px; border-bottom: 1px solid #CFCAC0; padding-bottom: 22px">
+        <div style="display: flex; align-items: baseline; justify-content: space-between">
+          <span style="font-family: 'IBM Plex Mono', monospace; font-size: 64px; line-height: 1; color: #3A3D40">f(x)→L</span>
+          <span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #5E5B55">IBM Plex Mono · 400–500</span>
+        </div>
+        <span style="font-size: 15px; color: #3A3D40">Lema, rótulos, números e trechos técnicos. A voz de engenharia.</span>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 10px">
+        <span style="font-size: 44px; line-height: 1.1; font-weight: 700; letter-spacing: -0.02em; color: #4B1C46">Título 44 / 700</span>
+        <span style="font-size: 24px; font-weight: 600; color: #3A3D40">Subtítulo 24 / 600</span>
+        <span style="font-size: 17px; line-height: 1.55; color: #3A3D40">Corpo 17 / 400 — texto de proposta, site e relatórios, com entrelinha folgada.</span>
+        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; letter-spacing: 0.04em; color: #5B4BB0">rótulo mono 13 · caixa baixa</span>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
