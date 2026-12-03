@@ -51,7 +51,7 @@ Gerado por `scripts/mapa.py` a partir dos `meta.json`, do `links.json` e do
 | [`.github/workflows/ci.yml`](.github/workflows/ci.yml) | 992 B | CI: JSON válido e mapa em dia |
 | [`.github/workflows/pages.yml`](.github/workflows/pages.yml) | 1.6 KB | publica o painel no GitHub Pages a cada push na main |
 | [`.gitignore`](.gitignore) | 29 B | o que nunca entra no git |
-| [`CLAUDE.md`](CLAUDE.md) | 825 B | regras para agentes: privacidade e como arquivar artefato novo |
+| [`CLAUDE.md`](CLAUDE.md) | 1.4 KB | regras para agentes: privacidade e como arquivar artefato novo |
 | [`DESIGN.md`](DESIGN.md) | 10.9 KB | identidade visual: conceito, cor, tipo, logo, aplicações, divergências |
 | [`README.md`](README.md) | 1.7 KB | porta de entrada: o que é a Assíntota e como usar este repositório |
 | [`app/app.css`](app/app.css) | 7.4 KB | o painel: layout (cores vêm de marca/tokens.css) |
