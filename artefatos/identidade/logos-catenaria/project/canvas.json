@@ -1,0 +1,116 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "Assintota-Convergencia.dc.html": {
+      "h": 640,
+      "title": "Assíntota · 3 Convergência",
+      "w": 640,
+      "x": 1440,
+      "y": 1040
+    },
+    "Assintota-Falta.dc.html": {
+      "h": 640,
+      "title": "Assíntota · 2 Quanto falta",
+      "w": 640,
+      "x": 720,
+      "y": 1040
+    },
+    "Assintota-Limite.dc.html": {
+      "h": 640,
+      "title": "Assíntota · 1 Limite",
+      "w": 640,
+      "x": 0,
+      "y": 1040
+    },
+    "Catenaria-Arco.dc.html": {
+      "h": 640,
+      "title": "Catenária · 2 Arco",
+      "w": 640,
+      "x": 720,
+      "y": 0
+    },
+    "Catenaria-Elos.dc.html": {
+      "h": 640,
+      "title": "Catenária · 3 Elos",
+      "w": 640,
+      "x": 1440,
+      "y": 0
+    },
+    "Hibrido-Arco.dc.html": {
+      "h": 640,
+      "title": "Híbrido · 2 Arco no limite",
+      "w": 640,
+      "x": 720,
+      "y": 2080
+    },
+    "Hibrido-Elos.dc.html": {
+      "h": 640,
+      "title": "Híbrido · 3 Elos que convergem",
+      "w": 640,
+      "x": 1440,
+      "y": 2080
+    },
+    "Hibrido-Vale.dc.html": {
+      "h": 640,
+      "title": "Híbrido · 1 Vale",
+      "w": 640,
+      "x": 0,
+      "y": 2080
+    },
+    "Main.dc.html": {
+      "h": 640,
+      "title": "Catenária · 1 Corrente",
+      "w": 640,
+      "x": 0,
+      "y": 0
+    }
+  },
+  "createdOnFiles": {
+    "at": "2026-10-25T14:01:00Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "launch": {
+    "view": "canvas"
+  },
+  "notes": {
+    "tass": {
+      "kind": "title1",
+      "maxW": 2080,
+      "text": "Assíntota",
+      "w": 240,
+      "x": 0,
+      "y": 740
+    },
+    "tcat": {
+      "kind": "title1",
+      "maxW": 2080,
+      "text": "Catenária",
+      "w": 240,
+      "x": 0,
+      "y": -300
+    },
+    "thib": {
+      "kind": "title1",
+      "maxW": 2080,
+      "text": "Híbridos",
+      "w": 240,
+      "x": 0,
+      "y": 1780
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "Catenaria-Arco.dc.html",
+    "Catenaria-Elos.dc.html",
+    "Assintota-Limite.dc.html",
+    "Assintota-Falta.dc.html",
+    "Assintota-Convergencia.dc.html",
+    "Hibrido-Vale.dc.html",
+    "Hibrido-Arco.dc.html",
+    "Hibrido-Elos.dc.html"
+  ],
+  "pages": [],
+  "title": "Logos Catenária e Assíntota"
+}

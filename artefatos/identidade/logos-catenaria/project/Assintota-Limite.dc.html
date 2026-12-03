@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Assíntota — Limite</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#3E4A5A}a:hover{color:#0F1B2D}
+</style>
+</helmet>
+<div style="width: 640px; height: 640px; box-sizing: border-box; background: #EEF2F5; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 40px; font-family: 'Sora', sans-serif; color: #0F1B2D">
+<svg width="360" height="216" viewBox="0 0 400 240" aria-hidden="true">
+<line x1="0" y1="20" x2="400" y2="20" stroke="#0F1B2D" stroke-width="2" stroke-dasharray="8 8"></line>
+<path d="M20.0,220.0 L34.4,186.8 L48.8,159.0 L63.2,135.9 L77.6,116.6 L92.0,100.6 L106.4,87.2 L120.8,76.0 L135.2,66.7 L149.6,58.9 L164.0,52.5 L178.4,47.1 L192.8,42.6 L207.2,38.8 L221.6,35.7 L236.0,33.1 L250.4,30.9 L264.8,29.1 L279.2,27.6 L293.6,26.3 L308.0,25.3 L322.4,24.4 L336.8,23.7 L351.2,23.1 L365.6,22.5 L380.0,22.1" fill="none" stroke="{{accent}}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 14px">
+<div style="font-size: 64px; font-weight: 600; letter-spacing: -2px; line-height: 1">assíntota</div>
+<div style="font-family: 'IBM Plex Mono', monospace; font-size: 14px; color: #3E4A5A; letter-spacing: 0.5px">O mais perto possível do ótimo.</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#138A7E","options":["#138A7E","#2F5BEA","#E0662B","#0F1B2D"]},"$preview":{"width":640,"height":640}}'>
+class Component extends DCLogic {
+renderVals() {
+return { accent: this.props.accent ?? '#138A7E' };
+}
+}
+</script>
+</body>
+</html>

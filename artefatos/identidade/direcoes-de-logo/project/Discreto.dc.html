@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Assíntota — Do contínuo ao discreto</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,500&amp;family=IBM+Plex+Mono:wght@400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#5B2A86}a:hover{color:#231A30}
+</style>
+</helmet>
+<div style="width: 880px; height: 560px; box-sizing: border-box; background: #F2EEE7; display: flex; align-items: center; justify-content: center">
+<svg width="880" height="560" viewBox="0 0 880 560" role="img" aria-label="Logo Assíntota: curva suave que vira uma escada de degraus cada vez menores em direção a uma linha tracejada">
+<text x="440" y="220" text-anchor="middle" style="font-family: 'DM Sans', sans-serif; font-weight: 500; font-size: 104px; letter-spacing: -2px" fill="#231A30">assíntota</text>
+<line x1="110" y1="290" x2="770" y2="290" stroke="#231A30" stroke-width="1.5" stroke-dasharray="6 6"></line>
+<path d="M120 290 C 170 370, 230 410, 300 410 H 350 V 364 H 400 V 336 H 450 V 319 H 500 V 308 H 550 V 302 H 600 V 298 H 650 V 296 H 770" fill="none" stroke="{{accent}}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path>
+<circle cx="120" cy="290" r="7" fill="{{accent}}"></circle>
+<text x="210" y="470" text-anchor="middle" style="font-family: 'IBM Plex Mono', monospace; font-size: 18px; letter-spacing: 1px" fill="#231A30">do modelo</text>
+<text x="560" y="470" text-anchor="middle" style="font-family: 'IBM Plex Mono', monospace; font-size: 18px; letter-spacing: 1px" fill="#231A30">ao chão de fábrica</text>
+</svg>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#5B2A86","options":["#5B2A86","#3A78B5","#231A30"]},"$preview":{"width":880,"height":560}}'>
+class Component extends DCLogic {
+renderVals() {
+return { accent: this.props.accent ?? '#5B2A86' };
+}
+}
+</script>
+</body>
+</html>

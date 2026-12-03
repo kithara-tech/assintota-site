@@ -1,0 +1,32 @@
+# Checagens baratas em todo PR e na main. Só biblioteca padrão do Python.
+#  - mapa.py --checa: dados/catalogo.json e MAPA.md em dia com os meta.json,
+#    links.json e pendencias.json; nenhum meta.json citando arquivo inexistente.
+#  - JSON válido em tudo que o painel lê.
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checagens:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Sintaxe Python
+        run: python -m py_compile scripts/*.py
+      - name: JSON válido
+        run: |
+          for f in projeto.json links.json pendencias.json marca/tokens.json artefatos/*/*/meta.json; do
+            [ -e "$f" ] || continue
+            python -m json.tool "$f" > /dev/null || { echo "::error file=$f::JSON inválido"; exit 1; }
+          done
+      - name: Mapa em dia
+        run: python scripts/mapa.py --checa

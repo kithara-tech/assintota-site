@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Assíntota — Hipérbole</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,500&amp;family=IBM+Plex+Mono:wght@400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#5B2A86}a:hover{color:#231A30}
+</style>
+</helmet>
+<div style="width: 880px; height: 560px; box-sizing: border-box; background: #F2EEE7; display: flex; align-items: center; justify-content: center">
+<svg width="880" height="560" viewBox="0 0 880 560" role="img" aria-label="Logo Assíntota: ramo de hipérbole entre dois eixos tracejados, ao lado do nome">
+<line x1="130" y1="160" x2="130" y2="400" stroke="#231A30" stroke-width="1.5" stroke-dasharray="6 6"></line>
+<line x1="100" y1="370" x2="350" y2="370" stroke="#231A30" stroke-width="1.5" stroke-dasharray="6 6"></line>
+<polyline points="148,170 152,206 157,237 163,261 170,280 180,298 190,310 205,322 220,330 240,337 270,344 300,349 340,353" fill="none" stroke="{{accent}}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"></polyline>
+<text x="410" y="290" style="font-family: 'DM Sans', sans-serif; font-weight: 500; font-size: 84px; letter-spacing: -2px" fill="#231A30">assíntota</text>
+<text x="414" y="340" style="font-family: 'IBM Plex Mono', monospace; font-size: 18px; letter-spacing: 1px" fill="#231A30">Do modelo ao chão de fábrica</text>
+</svg>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#5B2A86","options":["#5B2A86","#3A78B5","#231A30"]},"$preview":{"width":880,"height":560}}'>
+class Component extends DCLogic {
+renderVals() {
+return { accent: this.props.accent ?? '#5B2A86' };
+}
+}
+</script>
+</body>
+</html>

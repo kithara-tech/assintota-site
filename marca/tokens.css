@@ -1,0 +1,22 @@
+/* Tokens da identidade Assíntota v0.2 (azul + vermelho). Fonte: DESIGN.md.
+   Mudar aqui muda o painel (app/) e tudo que importar este arquivo.
+   Espelho legível por máquina: marca/tokens.json — manter os dois iguais. */
+:root{
+  --papel:#F3F1EC; --papel-2:#EAE7E0; --grafite:#16181C; --cinza:#5A5C60; --regua:#CFCCC4;
+  --noite:#0F1217; --sobre-noite:#ECE9E2; --cinza-noite:#9EA2A8;
+  --c1:#1C3D8C; /* primária: curva do modelo */
+  --c2:#B3362A; /* secundária: curva da operação */
+  --f-texto:"Manrope","Helvetica Neue",Arial,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --papel:#111317; --papel-2:#181B20; --grafite:#ECE9E2; --cinza:#A2A3A3; --regua:#2F3238;
+    --noite:#07090C; --c1:#93B2F0; --c2:#EE8E7E; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --papel:#111317; --papel-2:#181B20; --grafite:#ECE9E2; --cinza:#A2A3A3; --regua:#2F3238;
+  --noite:#07090C; --c1:#93B2F0; --c2:#EE8E7E; color-scheme:dark;
+}

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Catenária — Corrente</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#4A525C}a:hover{color:#1C2127}
+</style>
+</helmet>
+<div style="width: 640px; height: 640px; box-sizing: border-box; background: #F3F1EC; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 40px; font-family: 'Space Grotesk', sans-serif; color: #1C2127">
+<svg width="420" height="172" viewBox="100 -24 440 180" aria-hidden="true">
+<path d="M140.0,0.0 L149.0,15.2 L158.0,29.1 L167.0,41.7 L176.0,53.2 L185.0,63.7 L194.0,73.2 L203.0,81.7 L212.0,89.5 L221.0,96.4 L230.0,102.5 L239.0,108.0 L248.0,112.8 L257.0,116.9 L266.0,120.5 L275.0,123.4 L284.0,125.8 L293.0,127.7 L302.0,129.0 L311.0,129.7 L320.0,130.0 L329.0,129.7 L338.0,129.0 L347.0,127.7 L356.0,125.8 L365.0,123.4 L374.0,120.5 L383.0,116.9 L392.0,112.8 L401.0,108.0 L410.0,102.5 L419.0,96.4 L428.0,89.5 L437.0,81.7 L446.0,73.2 L455.0,63.7 L464.0,53.2 L473.0,41.7 L482.0,29.1 L491.0,15.2 L500.0,0.0" fill="none" stroke="{{accent}}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path>
+<circle cx="140" cy="0" r="10" fill="#1C2127"></circle>
+<circle cx="500" cy="0" r="10" fill="#1C2127"></circle>
+</svg>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 14px">
+<div style="font-size: 68px; font-weight: 500; letter-spacing: -1.5px; line-height: 1">catenária</div>
+<div style="font-family: 'IBM Plex Mono', monospace; font-size: 14px; color: #4A525C; letter-spacing: 0.5px">A forma ótima sai das restrições.</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#B4622D","options":["#B4622D","#1F6F8B","#1C2127","#7A8B3A"]},"$preview":{"width":640,"height":640}}'>
+class Component extends DCLogic {
+renderVals() {
+return { accent: this.props.accent ?? '#B4622D' };
+}
+}
+</script>
+</body>
+</html>

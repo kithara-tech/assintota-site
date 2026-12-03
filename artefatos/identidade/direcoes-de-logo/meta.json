@@ -1,0 +1,17 @@
+{
+  "titulo": "Assíntota — direções de logo",
+  "tipo": "design",
+  "url": "https://claude.ai/artifact/STMrbyksJduwSiXjdikZk2",
+  "atualizado": "2026-10-25",
+  "categoria": "identidade",
+  "resumo": "Canvas Design com cinco direções de logo (Vale refinado, Hipérbole, Convergência, Cauda do wordmark, Contínuo ao discreto) em DM Sans e roxo #5B2A86 / azul #3A78B5, mais teste de redução do ícone a 48/32/16 px. Exploração.",
+  "arquivos": [
+    "project/Cauda.dc.html",
+    "project/Convergencia.dc.html",
+    "project/Discreto.dc.html",
+    "project/Hiperbole.dc.html",
+    "project/Main.dc.html",
+    "project/Reducao.dc.html",
+    "project/canvas.json"
+  ]
+}

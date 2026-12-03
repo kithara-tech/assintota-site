@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Assíntota — Cartões de visita</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#4B1C46}a:hover{color:#2E3033}
+</style>
+</helmet>
+<div style="width: 1440px; height: 900px; box-sizing: border-box; background: #E6E2D6; padding: 56px 72px; display: flex; flex-direction: column; gap: 32px; font-family: 'Manrope', sans-serif; color: #2E3033">
+  <div style="display: flex; justify-content: space-between; align-items: baseline">
+    <h2 style="margin: 0; font-size: 32px; font-weight: 700; letter-spacing: -0.01em">Cartões de visita</h2>
+    <span style="font-family: 'IBM Plex Mono', monospace; font-size: 14px; color: #55524C">04 — 90 × 50 mm · frente única, verso por sócio</span>
+  </div>
+
+  <div style="display: flex; gap: 40px">
+    <div style="width: 600px; height: 333px; background: #4B1C46; border-radius: 10px; box-shadow: 0 18px 40px rgba(28,21,32,0.18); display: flex; align-items: center; justify-content: center">
+      <svg viewBox="0 0 640 360" width="460" height="259" role="img" aria-label="Frente do cartão com o logo">
+        <line x1="24" y1="118" x2="616" y2="118" stroke="#F2EFE6" stroke-opacity="0.5" stroke-width="2" stroke-dasharray="8 8"></line>
+        <line x1="24" y1="246" x2="616" y2="246" stroke="#F2EFE6" stroke-opacity="0.5" stroke-width="2" stroke-dasharray="8 8"></line>
+        <path d="M24,22 C 110,92 240,108 616,110" fill="none" stroke="#D9B8D3" stroke-width="6" stroke-linecap="round"></path>
+        <circle cx="24" cy="22" r="9" fill="#D9B8D3"></circle>
+        <path d="M24,254 C 400,254 520,262 616,338" fill="none" stroke="#9D8FDB" stroke-width="6" stroke-linecap="round"></path>
+        <circle cx="616" cy="338" r="9" fill="#9D8FDB"></circle>
+        <text x="320" y="196" text-anchor="middle" font-family="Manrope, sans-serif" font-weight="700" font-size="80" letter-spacing="-1" fill="#F2EFE6">assíntota</text>
+        <text x="320" y="230" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="19" fill="#F2EFE6">do modelo ao chão de fábrica</text>
+      </svg>
+    </div>
+
+    <div style="width: 600px; height: 333px; box-sizing: border-box; background: #F2EFE6; border-radius: 10px; box-shadow: 0 18px 40px rgba(28,21,32,0.14); padding: 36px 40px; display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden">
+      <svg viewBox="0 0 600 120" width="600" height="120" aria-hidden="true" style="position: absolute; left: 0; bottom: 0">
+        <line x1="0" y1="40" x2="600" y2="40" stroke="#6F6C66" stroke-width="1.5" stroke-dasharray="6 6"></line>
+        <path d="M0,46 C 360,46 470,52 600,118" fill="none" stroke="#9D8FDB" stroke-width="4"></path>
+      </svg>
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <span style="font-size: 30px; font-weight: 700; letter-spacing: -0.01em; color: #3A3D40">Pablo Carvalho</span>
+        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 14px; color: #5B4BB0">CPO · IA, dados e produto</span>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 4px; font-family: 'IBM Plex Mono', monospace; font-size: 14px; color: #3A3D40; margin-bottom: 56px">
+        <span>[email@dominio]</span>
+        <span>[+55 telefone]</span>
+        <span>[site]</span>
+      </div>
+    </div>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px">
+    <sc-for list="{{socios}}" as="s" hint-placeholder-count="3">
+      <div style="height: 236px; box-sizing: border-box; background: #F2EFE6; border-radius: 8px; box-shadow: 0 12px 28px rgba(28,21,32,0.12); padding: 26px 28px; display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden">
+        <svg viewBox="0 0 420 90" width="420" height="90" aria-hidden="true" style="position: absolute; left: 0; bottom: 0">
+          <line x1="0" y1="30" x2="420" y2="30" stroke="#6F6C66" stroke-width="1.5" stroke-dasharray="5 5"></line>
+          <path d="M0,35 C 250,35 330,40 420,88" fill="none" stroke="#9D8FDB" stroke-width="3"></path>
+        </svg>
+        <div style="display: flex; flex-direction: column; gap: 4px">
+          <span style="font-size: 22px; font-weight: 700; color: #3A3D40">{{s.nome}}</span>
+          <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #5B4BB0">{{s.cargo}}</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 2px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #3A3D40; margin-bottom: 40px">
+          <span>[email@dominio]</span>
+          <span>[+55 telefone]</span>
+        </div>
+      </div>
+    </sc-for>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      socios: [
+        { nome: 'Daniel Yuki', cargo: 'CTO · software e arquitetura' },
+        { nome: 'Belluci', cargo: 'Otimização e machine learning' },
+        { nome: 'Daniel Carvalho', cargo: 'Comercial e marketing' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

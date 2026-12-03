@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 180" width="280" height="180" role="img" aria-label="Símbolo Vale da Assíntota">
+  <line x1="16" y1="48" x2="264" y2="48" stroke="#5A5C60" stroke-width="2" stroke-dasharray="8 8"/>
+  <path d="M28,48 C 70,48 78,148 132,148 C 188,148 206,60 264,52" fill="none" stroke="#1C3D8C" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="28" cy="48" r="9" fill="#1C3D8C"/>
+  <circle cx="132" cy="148" r="7" fill="#B3362A"/>
+</svg>

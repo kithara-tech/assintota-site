@@ -1,0 +1,23 @@
+{
+  "titulo": "Assíntota — logo",
+  "tipo": "design",
+  "url": "https://claude.ai/artifact/VEVdaribedQKMDCZaYJrjE",
+  "atualizado": "2026-10-25",
+  "categoria": "identidade",
+  "resumo": "Canvas Design com 12 estudos de logo em 4 rodadas (curva única, ícone, convergência, feixe, fio, linha de base, pontos, tracejado que encurta, régua, degradê), em azul/ciano, cobre e roxo/azul. Exploração.",
+  "arquivos": [
+    "project/Base.dc.html",
+    "project/Chao.dc.html",
+    "project/Escuro.dc.html",
+    "project/Feixe.dc.html",
+    "project/Fio.dc.html",
+    "project/Gradiente.dc.html",
+    "project/Icone.dc.html",
+    "project/Main.dc.html",
+    "project/Pontos.dc.html",
+    "project/Regua.dc.html",
+    "project/Selo.dc.html",
+    "project/Zeno.dc.html",
+    "project/canvas.json"
+  ]
+}

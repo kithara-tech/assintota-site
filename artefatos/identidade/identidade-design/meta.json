@@ -1,0 +1,21 @@
+{
+  "titulo": "Assíntota — Identidade",
+  "tipo": "design",
+  "url": "https://claude.ai/artifact/Vp89EvAvetCjR7Mpu9haR2",
+  "atualizado": "2026-10-25",
+  "categoria": "identidade",
+  "resumo": "Canvas Design 'sistema de identidade v0.1' em ameixa #4B1C46 + lavanda #9D8FDB: conceito, logo e variações, cor e tipografia, cartões, banner LinkedIn, post, slides, site e capa de proposta A4. Base que a v0.2 recoloriu.",
+  "arquivos": [
+    "project/Cartoes.dc.html",
+    "project/Landing.dc.html",
+    "project/LinkedIn.dc.html",
+    "project/Logos.dc.html",
+    "project/Main.dc.html",
+    "project/Paleta.dc.html",
+    "project/Post.dc.html",
+    "project/Proposta.dc.html",
+    "project/SlideCapa.dc.html",
+    "project/SlideMetodo.dc.html",
+    "project/canvas.json"
+  ]
+}

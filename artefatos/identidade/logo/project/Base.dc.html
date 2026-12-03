@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Assíntota — linha de base</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 880px; height: 480px; box-sizing: border-box; background: #F2EEE6; display: flex; align-items: center; justify-content: center">
+<svg width="760" height="300" viewBox="0 0 760 300" role="img" aria-label="Logo Assíntota: três curvas partem da linha de base do nome, descem e voltam a se aproximar dela; lema Do modelo ao chão de fábrica">
+<text x="62" y="124" font-family="Manrope, system-ui, sans-serif" font-weight="600" font-size="104" letter-spacing="-3" fill="#221B2E">Assíntota</text>
+<g fill="none" stroke-width="3.2" stroke-linecap="round">
+<path d="M44 124 C 62 215, 160 254, 292 254 C 446 254, 572 150, 724 128" stroke="#5B2A86"></path>
+<path d="M44 124 C 60 202, 162 236, 294 236 C 446 236, 572 146, 724 128" stroke="#7B5CC4"></path>
+<path d="M44 124 C 58 190, 164 218, 296 218 C 446 218, 572 143, 724 128" stroke="#4E8FCB"></path>
+</g>
+<circle cx="44" cy="124" r="7" fill="#5B2A86"></circle>
+<text x="310" y="180" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="17" fill="#3A3F47">Do modelo ao chão de fábrica</text>
+</svg>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":880,"height":480}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>
