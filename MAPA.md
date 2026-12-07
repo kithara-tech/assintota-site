@@ -55,6 +55,7 @@ Gerado por `scripts/mapa.py` a partir dos `meta.json`, do `links.json` e do
 | [`CLAUDE.md`](CLAUDE.md) | 1.4 KB | regras para agentes: privacidade e como arquivar artefato novo |
 | [`CNAME`](CNAME) | 24 B |  |
 | [`DESIGN.md`](DESIGN.md) | 10.9 KB | identidade visual: conceito, cor, tipo, logo, aplicações, divergências |
+| [`ONBOARDING.md`](ONBOARDING.md) | 3.0 KB |  |
 | [`README.md`](README.md) | 1.7 KB | porta de entrada: o que é a Assíntota e como usar este repositório |
 | [`app/app.css`](app/app.css) | 7.4 KB | o painel: layout (cores vêm de marca/tokens.css) |
 | [`app/app.js`](app/app.js) | 16.4 KB | o painel: lê o catálogo, salva pendências e links |

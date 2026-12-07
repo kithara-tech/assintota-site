@@ -292,6 +292,11 @@
    "descricao": "identidade visual: conceito, cor, tipo, logo, aplicações, divergências"
   },
   {
+   "caminho": "ONBOARDING.md",
+   "bytes": 3043,
+   "descricao": ""
+  },
+  {
    "caminho": "README.md",
    "bytes": 1740,
    "descricao": "porta de entrada: o que é a Assíntota e como usar este repositório"
