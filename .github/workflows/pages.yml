@@ -32,7 +32,7 @@ jobs:
         run: |
           python scripts/mapa.py --checa
           mkdir -p _site
-          cp -r app dados artefatos marca _site/
+          cp -r app dados artefatos marca onboarding testes _site/
           cp index.html README.md DESIGN.md MAPA.md _site/
           touch _site/.nojekyll
           # Cache-busting: o Pages segura CSS/JS por 10 min no navegador.
@@ -46,3 +46,4 @@ jobs:
         with:
           branch: gh-pages
           folder: _site
+          clean-exclude: pr-preview/   # não apagar as prévias de PR

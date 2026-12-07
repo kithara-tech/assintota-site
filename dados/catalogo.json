@@ -263,8 +263,13 @@
   },
   {
    "caminho": ".github/workflows/pages.yml",
-   "bytes": 1667,
+   "bytes": 1756,
    "descricao": "publica o painel no GitHub Pages a cada push na main"
+  },
+  {
+   "caminho": ".github/workflows/preview.yml",
+   "bytes": 1131,
+   "descricao": ""
   },
   {
    "caminho": ".gitignore",
@@ -280,6 +285,11 @@
    "caminho": "DESIGN.md",
    "bytes": 11167,
    "descricao": "identidade visual: conceito, cor, tipo, logo, aplicações, divergências"
+  },
+  {
+   "caminho": "ONBOARDING.md",
+   "bytes": 3043,
+   "descricao": ""
   },
   {
    "caminho": "README.md",
@@ -682,6 +692,11 @@
    "descricao": "as mesmas cores e fontes, para o painel e scripts"
   },
   {
+   "caminho": "onboarding/index.html",
+   "bytes": 52056,
+   "descricao": ""
+  },
+  {
    "caminho": "projeto.json",
    "bytes": 63,
    "descricao": "qual repositório é este (interno ou site) e o link do outro"
@@ -690,6 +705,16 @@
    "caminho": "scripts/mapa.py",
    "bytes": 9621,
    "descricao": "gera dados/catalogo.json e MAPA.md; --checa é o que a CI roda"
+  },
+  {
+   "caminho": "testes/README.md",
+   "bytes": 554,
+   "descricao": ""
+  },
+  {
+   "caminho": "testes/modelo/index.html",
+   "bytes": 2088,
+   "descricao": ""
   }
  ]
 }
