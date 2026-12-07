@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Híbrido — Vale</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#4A525C}a:hover{color:#1C2127}
+</style>
+</helmet>
+<div style="width: 640px; height: 640px; box-sizing: border-box; background: #F3F1EC; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 40px; font-family: 'Space Grotesk', sans-serif; color: #1C2127">
+<svg width="440" height="166" viewBox="-24 -24 584 220" aria-hidden="true">
+<line x1="-24" y1="0" x2="560" y2="0" stroke="#1C2127" stroke-width="2.5" stroke-dasharray="9 9"></line>
+<path d="M0.0,0.0 L10.0,22.2 L20.0,42.0 L30.0,59.6 L40.0,75.3 L50.0,89.3 L60.0,101.7 L70.0,112.6 L80.0,122.3 L90.0,130.9 L100.0,138.3 L110.0,144.8 L120.0,150.5 L130.0,155.3 L140.0,159.3 L150.0,162.7 L160.0,165.3 L170.0,167.4 L180.0,168.9 L190.0,169.7 L200.0,170.0 L210.0,169.5 L220.0,167.9 L230.0,165.3 L240.0,161.8 L250.0,157.4 L260.0,152.1 L270.0,146.1 L280.0,139.5 L290.0,132.4 L300.0,124.9 L310.0,117.0 L320.0,109.0 L330.0,100.9 L340.0,92.8 L350.0,84.9 L360.0,77.1 L370.0,69.7 L380.0,62.5 L390.0,55.8 L400.0,49.5 L410.0,43.6 L420.0,38.2 L430.0,33.2 L440.0,28.7 L450.0,24.7 L460.0,21.1 L470.0,17.9 L480.0,15.1 L490.0,12.7 L500.0,10.6 L510.0,8.8 L520.0,7.2" fill="none" stroke="{{accent}}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"></path>
+<circle cx="0" cy="0" r="11" fill="#1C2127"></circle>
+</svg>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 14px">
+<div style="font-size: 66px; font-weight: 500; letter-spacing: -1.5px; line-height: 1">{{nome}}</div>
+<div style="font-family: 'IBM Plex Mono', monospace; font-size: 14px; color: #4A525C; letter-spacing: 0.5px">{{tagline}}</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"nome":{"editor":"enum","options":["assíntota","catenária"],"default":"assíntota"},"accent":{"editor":"color","default":"#B4622D","options":["#B4622D","#138A7E","#2F5BEA","#1C2127"]},"$preview":{"width":640,"height":640}}'>
+class Component extends DCLogic {
+renderVals() {
+const nome = this.props.nome ?? 'assíntota';
+const tagline = nome === 'catenária' ? 'A forma ótima sai das restrições.' : 'Do modelo ao chão de fábrica';
+return { nome, tagline, accent: this.props.accent ?? '#B4622D' };
+}
+}
+</script>
+</body>
+</html>

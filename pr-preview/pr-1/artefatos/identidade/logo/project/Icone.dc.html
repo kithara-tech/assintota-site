@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Assíntota — ícone e wordmark</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 880px; height: 480px; box-sizing: border-box; background: #FFFFFF; display: flex; align-items: center; justify-content: center; gap: 32px; font-family: 'Manrope', system-ui, sans-serif; color: #12264A">
+<svg width="128" height="128" viewBox="0 0 120 120" role="img" aria-label="Ícone: curva se aproximando de dois eixos dentro de um quadrado arredondado">
+<rect x="0" y="0" width="120" height="120" rx="32" fill="#12264A"></rect>
+<line x1="30" y1="22" x2="30" y2="98" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="3" stroke-linecap="round"></line>
+<line x1="22" y1="90" x2="98" y2="90" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="3" stroke-linecap="round"></line>
+<path d="M40 24 C 42 60, 56 78, 96 80" fill="none" stroke="#7CD0E0" stroke-width="8" stroke-linecap="round"></path>
+</svg>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="font-size: 64px; font-weight: 600; letter-spacing: -0.02em; line-height: 1">Assíntota</div>
+<div style="font-size: 15px; font-weight: 500; letter-spacing: 0.32em; text-transform: uppercase; color: #4A5D78">Consultoria em tecnologia</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":880,"height":480}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

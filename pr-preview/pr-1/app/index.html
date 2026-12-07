@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Assíntota · Painel</title>
+<link rel="icon" href="../marca/assintota-favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../marca/tokens.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="topo">
+  <div class="marca">
+    <svg viewBox="0 0 120 80" width="44" height="30" aria-hidden="true"><line x1="4" y1="26" x2="116" y2="26" class="tr"/><path d="M10,26 C 30,26 34,70 60,70 C 86,70 96,32 114,28" class="cv"/><circle cx="60" cy="70" r="5" class="pt"/></svg>
+    <span class="nome">assíntota</span>
+    <span class="sub">painel</span>
+  </div>
+  <nav class="abas" role="tablist" aria-label="Seções">
+    <button role="tab" data-aba="geral" aria-selected="true">Visão geral</button>
+    <button role="tab" data-aba="artefatos">Artefatos</button>
+    <button role="tab" data-aba="mapa">Mapa de arquivos</button>
+    <button role="tab" data-aba="pendencias">Pendências</button>
+    <button role="tab" data-aba="links">Links</button>
+    <button role="tab" data-aba="identidade">Identidade</button>
+  </nav>
+  <button class="tema" id="tema" type="button" aria-label="Alternar tema claro/escuro">tema</button>
+</header>
+
+<div class="aviso" id="aviso" hidden></div>
+
+<main id="conteudo">
+  <section data-painel="geral">
+    <p class="tese">Para todo ε &gt; 0, existe uma decisão melhor.</p>
+    <div class="numeros" id="numeros"></div>
+    <div class="duas">
+      <div id="bloco-pend"><h2>Pendências abertas</h2><ol class="lista" id="geral-pend"></ol></div>
+      <div><h2>Últimos artefatos</h2><ol class="lista" id="geral-arts"></ol></div>
+    </div>
+  </section>
+
+  <section data-painel="artefatos" hidden>
+    <div class="filtros">
+      <input type="search" id="busca-arts" placeholder="buscar título ou resumo" aria-label="Buscar artefatos">
+      <div class="chips" id="chips-cat"></div>
+    </div>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <section data-painel="mapa" hidden>
+    <div class="filtros">
+      <input type="search" id="busca-mapa" placeholder="filtrar arquivos" aria-label="Filtrar arquivos">
+      <span class="eyebrow" id="mapa-total"></span>
+    </div>
+    <div class="arvore" id="arvore"></div>
+  </section>
+
+  <section data-painel="pendencias" hidden>
+    <form class="form-linha" id="form-pend">
+      <input name="titulo" required placeholder="nova pendência" aria-label="Título">
+      <input name="responsavel" placeholder="quem" aria-label="Responsável">
+      <input name="prazo" type="date" aria-label="Prazo">
+      <select name="area" aria-label="Área"><option>identidade</option><option>comercial</option><option>produto</option><option>societário</option><option>outro</option></select>
+      <button type="submit">Adicionar</button>
+    </form>
+    <div class="kanban" id="kanban"></div>
+  </section>
+
+  <section data-painel="links" hidden>
+    <form class="form-linha" id="form-link">
+      <input name="titulo" required placeholder="título" aria-label="Título">
+      <input name="url" type="url" required placeholder="https://…" aria-label="URL">
+      <select name="fonte" aria-label="Fonte"><option>drive</option><option>notion</option><option>trello</option><option>claude</option><option>outro</option></select>
+      <input name="nota" placeholder="nota" aria-label="Nota">
+      <button type="submit">Adicionar</button>
+    </form>
+    <div class="tabela-wrap"><table class="tabela" id="tabela-links"></table></div>
+  </section>
+
+  <section data-painel="identidade" hidden>
+    <p class="nota">Resumo vivo de <a href="../DESIGN.md">DESIGN.md</a>. As cores vêm de <code>marca/tokens.json</code>; trocar lá muda o painel inteiro.</p>
+    <h2>Cores</h2>
+    <div class="swatches" id="swatches"></div>
+    <h2>Tipografia</h2>
+    <div class="tipos" id="tipos"></div>
+    <h2>Logo</h2>
+    <div class="logos" id="logos"></div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <span>assíntota · do modelo ao chão de fábrica</span>
+  <span id="modo"></span>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Assíntota — régua técnica</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 880px; height: 480px; box-sizing: border-box; background: #F2EEE6; display: flex; align-items: center; justify-content: center">
+<svg width="760" height="300" viewBox="0 0 760 300" role="img" aria-label="Logo Assíntota: reta em forma de régua com marcações, e três curvas que partem dela, descem e voltam a se aproximar; lema Do modelo ao chão de fábrica">
+<text x="56" y="112" font-family="Manrope, system-ui, sans-serif" font-weight="600" font-size="104" letter-spacing="-3" fill="#221B2E">Assíntota</text>
+<line x1="60" y1="138" x2="740" y2="138" stroke="#221B2E" stroke-opacity="0.4" stroke-width="1.2"></line>
+<line x1="80" y1="134.5" x2="740" y2="134.5" stroke="#221B2E" stroke-opacity="0.4" stroke-width="7" stroke-dasharray="1.2 18.8"></line>
+<line x1="160" y1="132" x2="740" y2="132" stroke="#221B2E" stroke-opacity="0.55" stroke-width="12" stroke-dasharray="1.4 98.6"></line>
+<g fill="none" stroke-linecap="round">
+<path d="M60 138 C 78 229, 170 268, 300 268 C 450 268, 570 164, 720 142" stroke="#5B2A86" stroke-width="3.4"></path>
+<path d="M60 138 C 76 216, 172 250, 302 250 C 450 250, 570 160, 720 142" stroke="#7B5CC4" stroke-width="2.9"></path>
+<path d="M60 138 C 74 204, 174 232, 304 232 C 450 232, 570 157, 720 142" stroke="#4E8FCB" stroke-width="2.4"></path>
+</g>
+<circle cx="60" cy="138" r="8" fill="#F2EEE6" stroke="#5B2A86" stroke-width="3"></circle>
+<circle cx="60" cy="138" r="2.8" fill="#5B2A86"></circle>
+<text x="318" y="196" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="16" letter-spacing="0.4" fill="#3A3F47">Do modelo ao chão de fábrica</text>
+</svg>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":880,"height":480}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

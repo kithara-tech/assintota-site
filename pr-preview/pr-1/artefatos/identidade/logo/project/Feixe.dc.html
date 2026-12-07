@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Assíntota — feixe simétrico</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 880px; height: 480px; box-sizing: border-box; background: #F4F6F8; display: flex; align-items: center; justify-content: center; gap: 30px; font-family: 'Manrope', system-ui, sans-serif; color: #12264A">
+<svg width="240" height="120" viewBox="0 0 200 100" role="img" aria-label="Símbolo: feixe de curvas que se afastam de uma reta central e voltam a ela">
+<defs>
+<linearGradient id="gE" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#12264A"></stop>
+<stop offset="0.5" stop-color="#6CC3D6"></stop>
+<stop offset="1" stop-color="#12264A"></stop>
+</linearGradient>
+</defs>
+<g fill="none" stroke="url(#gE)" stroke-width="2.6" stroke-linecap="round">
+<path d="M6 50 C 56 50, 66 12, 100 12 C 134 12, 144 50, 194 50"></path>
+<path d="M6 50 C 56 50, 68 28, 100 28 C 132 28, 144 50, 194 50"></path>
+<path d="M6 50 C 56 50, 70 41, 100 41 C 130 41, 144 50, 194 50"></path>
+<path d="M6 50 C 56 50, 70 59, 100 59 C 130 59, 144 50, 194 50"></path>
+<path d="M6 50 C 56 50, 68 72, 100 72 C 132 72, 144 50, 194 50"></path>
+<path d="M6 50 C 56 50, 66 88, 100 88 C 134 88, 144 50, 194 50"></path>
+</g>
+<line x1="6" y1="50" x2="194" y2="50" stroke="#6CC3D6" stroke-width="2.6" stroke-linecap="round"></line>
+</svg>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div style="font-size: 68px; font-weight: 600; letter-spacing: -0.03em; line-height: 0.95">Assíntota</div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 16px; color: #3E5070">Do modelo ao chão de fábrica</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":880,"height":480}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

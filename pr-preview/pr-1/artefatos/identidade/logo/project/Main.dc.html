@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Assíntota — curva única</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#12264A}a:hover{color:#0B1830}
+</style>
+</helmet>
+<div style="width: 880px; height: 480px; box-sizing: border-box; background: #F4F6F8; display: flex; align-items: center; justify-content: center; gap: 28px; font-family: 'Manrope', system-ui, sans-serif; color: #12264A">
+<svg width="132" height="132" viewBox="0 0 120 120" role="img" aria-label="Símbolo: curva se aproximando de uma reta">
+<defs>
+<linearGradient id="gA" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#12264A"></stop>
+<stop offset="1" stop-color="{{accent}}"></stop>
+</linearGradient>
+</defs>
+<line x1="14" y1="96" x2="110" y2="96" stroke="#12264A" stroke-opacity="0.22" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 9"></line>
+<path d="M20 14 C 24 62, 44 86, 110 90" fill="none" stroke="url(#gA)" stroke-width="8" stroke-linecap="round"></path>
+</svg>
+<div style="font-size: 76px; font-weight: 500; letter-spacing: -0.03em; line-height: 1">assíntota</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#4FB3C9","options":["#4FB3C9","#6C8CFF","#5CC8A8"]},"$preview":{"width":880,"height":480}}'>
+class Component extends DCLogic {
+renderVals() {
+return { accent: this.props.accent ?? '#4FB3C9' };
+}
+}
+</script>
+</body>
+</html>

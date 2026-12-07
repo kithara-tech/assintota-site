@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Assíntota — pontos de medição</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 880px; height: 480px; box-sizing: border-box; background: #F2EEE6; display: flex; align-items: center; justify-content: center">
+<svg width="760" height="300" viewBox="0 0 760 300" role="img" aria-label="Logo Assíntota: três curvas partem de uma reta feita de pontos redondos, descem e voltam a se aproximar dela; lema Do modelo ao chão de fábrica">
+<text x="56" y="112" font-family="Manrope, system-ui, sans-serif" font-weight="600" font-size="104" letter-spacing="-3" fill="#221B2E">Assíntota</text>
+<line x1="72" y1="138" x2="736" y2="138" stroke="#221B2E" stroke-opacity="0.38" stroke-width="3.4" stroke-linecap="round" stroke-dasharray="0 12"></line>
+<g fill="none" stroke-width="3.2" stroke-linecap="round">
+<path d="M60 138 C 78 229, 170 268, 300 268 C 450 268, 570 164, 720 142" stroke="#5B2A86"></path>
+<path d="M60 138 C 76 216, 172 250, 302 250 C 450 250, 570 160, 720 142" stroke="#7B5CC4"></path>
+<path d="M60 138 C 74 204, 174 232, 304 232 C 450 232, 570 157, 720 142" stroke="#4E8FCB"></path>
+</g>
+<circle cx="60" cy="138" r="7" fill="#5B2A86"></circle>
+<text x="318" y="196" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="17" fill="#3A3F47">Do modelo ao chão de fábrica</text>
+</svg>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":880,"height":480}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

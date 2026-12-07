@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Catenária — Elos</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#4A525C}a:hover{color:#12161B}
+</style>
+</helmet>
+<div style="width: 640px; height: 640px; box-sizing: border-box; background: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; font-family: 'Space Grotesk', sans-serif; color: #12161B">
+<svg width="240" height="102" viewBox="-16 -16 412 176" aria-hidden="true">
+<path d="M0,0 L27.1,43 L54.3,76 L81.4,100.7 L108.6,118.6 L135.7,130.7 L162.9,137.7 L190,140 L217.1,137.7 L244.3,130.7 L271.4,118.6 L298.6,100.7 L325.7,76 L352.9,43 L380,0" fill="none" stroke="#D5D9DE" stroke-width="2"></path>
+<circle cx="0" cy="0" r="9" fill="#12161B"></circle>
+<circle cx="27.1" cy="43" r="9" fill="#12161B"></circle>
+<circle cx="54.3" cy="76" r="9" fill="#12161B"></circle>
+<circle cx="81.4" cy="100.7" r="9" fill="#12161B"></circle>
+<circle cx="108.6" cy="118.6" r="9" fill="#12161B"></circle>
+<circle cx="135.7" cy="130.7" r="9" fill="#12161B"></circle>
+<circle cx="162.9" cy="137.7" r="9" fill="#12161B"></circle>
+<circle cx="190" cy="140" r="15" fill="{{accent}}"></circle>
+<circle cx="217.1" cy="137.7" r="9" fill="#12161B"></circle>
+<circle cx="244.3" cy="130.7" r="9" fill="#12161B"></circle>
+<circle cx="271.4" cy="118.6" r="9" fill="#12161B"></circle>
+<circle cx="298.6" cy="100.7" r="9" fill="#12161B"></circle>
+<circle cx="325.7" cy="76" r="9" fill="#12161B"></circle>
+<circle cx="352.9" cy="43" r="9" fill="#12161B"></circle>
+<circle cx="380" cy="0" r="9" fill="#12161B"></circle>
+</svg>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 10px">
+<div style="font-size: 60px; font-weight: 400; letter-spacing: -1px; line-height: 1">Catenária</div>
+<div style="font-size: 16px; font-weight: 500; color: #4A525C; letter-spacing: 0.3px">Consultoria em otimização industrial</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#B4622D","options":["#B4622D","#1F6F8B","#C9302C","#7A8B3A"]},"$preview":{"width":640,"height":640}}'>
+class Component extends DCLogic {
+renderVals() {
+return { accent: this.props.accent ?? '#B4622D' };
+}
+}
+</script>
+</body>
+</html>

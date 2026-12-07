@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Ícone Assíntota">
+  <rect width="120" height="120" rx="28" fill="#1C3D8C"/>
+  <line x1="18" y1="44" x2="102" y2="44" stroke="#F3F1EC" stroke-opacity="0.5" stroke-width="2" stroke-dasharray="4 4"/>
+  <path d="M24,44 C 40,44 44,88 62,88 C 80,88 86,50 102,46" fill="none" stroke="#F3F1EC" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="62" cy="88" r="6" fill="#B3362A"/>
+</svg>

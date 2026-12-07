@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Híbrido — Arco no limite</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#B8B2A8}a:hover{color:#F1EDE6}
+</style>
+</helmet>
+<div style="width: 640px; height: 640px; box-sizing: border-box; background: #16191D; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 40px; font-family: 'Space Grotesk', sans-serif; color: #F1EDE6">
+<svg width="220" height="268" viewBox="-30 -76 360 438" aria-hidden="true">
+<line x1="-30" y1="-44" x2="330" y2="-44" stroke="{{accent}}" stroke-width="5" stroke-dasharray="14 11"></line>
+<text x="208" y="-8" fill="{{accent}}" font-family="IBM Plex Mono, monospace" font-size="34" font-weight="500" text-anchor="middle">ε</text>
+<path d="M0.0,300.0 L7.5,260.8 L15.0,225.9 L22.5,194.8 L30.0,167.1 L37.5,142.4 L45.0,120.6 L52.5,101.2 L60.0,84.1 L67.5,69.1 L75.0,55.9 L82.5,44.4 L90.0,34.5 L97.5,26.0 L105.0,18.9 L112.5,12.9 L120.0,8.2 L127.5,4.6 L135.0,2.0 L142.5,0.5 L150.0,0.0 L157.5,0.5 L165.0,2.0 L172.5,4.6 L180.0,8.2 L187.5,12.9 L195.0,18.9 L202.5,26.0 L210.0,34.5 L217.5,44.4 L225.0,55.9 L232.5,69.1 L240.0,84.1 L247.5,101.2 L255.0,120.6 L262.5,142.4 L270.0,167.1 L277.5,194.8 L285.0,225.9 L292.5,260.8 L300.0,300.0" fill="none" stroke="#F1EDE6" stroke-width="30" stroke-linejoin="round"></path>
+<rect x="-30" y="318" width="360" height="12" fill="#F1EDE6"></rect>
+</svg>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 16px">
+<div style="font-size: 42px; font-weight: 600; letter-spacing: 12px; line-height: 1; padding-left: 12px; text-transform: uppercase">{{nome}}</div>
+<div style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #B8B2A8; letter-spacing: 3px; padding-left: 3px">ESTRUTURA ATÉ O LIMITE</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"nome":{"editor":"enum","options":["catenária","assíntota"],"default":"catenária"},"accent":{"editor":"color","default":"#3FC1B0","options":["#3FC1B0","#D98A4E","#6E8BFF","#F1EDE6"]},"$preview":{"width":640,"height":640}}'>
+class Component extends DCLogic {
+renderVals() {
+return { nome: this.props.nome ?? 'catenária', accent: this.props.accent ?? '#3FC1B0' };
+}
+}
+</script>
+</body>
+</html>
