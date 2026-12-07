@@ -306,7 +306,7 @@ footer{padding:40px 0;color:var(--cinza);font-size:.85rem;border-top:1px solid v
         <div class="card"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13 5l-2 14"/></svg></div>
           <h3>Claude Code</h3><p>O mesmo Claude, mas com “mãos”: abre o repositório, escreve código, testa e abre o pedido de revisão. Você usa em <a href="https://claude.ai/code" target="_blank" rel="noopener">claude.ai/code</a>, pelo navegador ou pelo celular.</p></div>
         <div class="card verm"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h6l2 2h10v10H3z"/></svg></div>
-          <h3>Repositório (repo)</h3><p>A pasta da empresa na nuvem, com o histórico de cada mudança: quem fez, quando e o quê. O nosso se chama <code>kithara-tech/assintota</code>.</p></div>
+          <h3>Repositório (repo)</h3><p>A pasta da empresa na nuvem, com o histórico de cada mudança: quem fez, quando e o quê. O nosso se chama <code>kithara-tech/assintota-site</code>.</p></div>
         <div class="card"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg></div>
           <h3>GitHub</h3><p>O site onde os repositórios moram. É como um Google Drive para código, com controle de versão e revisão. Você precisa de uma conta lá.</p></div>
         <div class="card verm"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="9" r="2"/><path d="M6 8v8M18 11c0 4-6 3-10 6"/></svg></div>
@@ -360,7 +360,7 @@ footer{padding:40px 0;color:var(--cinza);font-size:.85rem;border-top:1px solid v
           <li><label><input type="checkbox" data-k="e2-aceitei"><span>Aceitei o convite<small>Se não achar o e-mail, o botão abaixo abre o convite direto.</small></span></label>
             <div class="acoes"><a class="btn sec" href="https://github.com/orgs/kithara-tech/invitation" target="_blank" rel="noopener">Abrir convite ↗</a></div></li>
           <li><label><input type="checkbox" data-k="e2-abre"><span>Consigo abrir o repositório da Assíntota<small>Se aparecer “404”, o convite ainda não foi aceito ou não chegou: avise o Pablo.</small></span></label>
-            <div class="acoes"><a class="btn sec" href="https://github.com/kithara-tech/assintota" target="_blank" rel="noopener">Abrir kithara-tech/assintota ↗</a></div></li>
+            <div class="acoes"><a class="btn sec" href="https://github.com/kithara-tech/assintota-site" target="_blank" rel="noopener">Abrir kithara-tech/assintota-site ↗</a></div></li>
         </ul>
       </div>
     </section>
@@ -401,7 +401,7 @@ Se eu pedir algo arriscado (apagar coisas, enviar mensagem para alguém, mexer e
           <li><label><input type="checkbox" data-k="e4-abri"><span>Abri o Claude Code e entrei com a minha conta do Claude</span></label>
             <div class="acoes"><a class="btn" href="https://claude.ai/code" target="_blank" rel="noopener">Abrir claude.ai/code ↗</a></div></li>
           <li><label><input type="checkbox" data-k="e4-gh"><span>Conectei o GitHub<small>Ele vai pedir para instalar o “Claude GitHub App” e dar acesso aos repositórios. Autorize, incluindo a organização <code>kithara-tech</code> se ela aparecer na lista.</small></span></label></li>
-          <li><label><input type="checkbox" data-k="e4-repo"><span>Escolhi o repositório <code>kithara-tech/assintota</code><small>Se ele não aparecer, volte à etapa 2: o convite precisa estar aceito.</small></span></label></li>
+          <li><label><input type="checkbox" data-k="e4-repo"><span>Escolhi o repositório <code>kithara-tech/assintota-site</code><small>Se ele não aparecer, volte à etapa 2: o convite precisa estar aceito.</small></span></label></li>
         </ul>
         <div class="dica"><b>Também funciona no celular:</b> no app do Claude dá para acompanhar e responder o Claude Code. Para a primeira vez, prefira o computador.</div>
       </div>
@@ -425,7 +425,7 @@ Missão 1: criar a minha página em testes/<span class="v-slug nome-var">seu-nom
 
 Siga as regras do CLAUDE.md. No final, me mande o link do Pull Request e me diga onde vai aparecer o preview.</pre></div></li>
           <li><label><input type="checkbox" data-k="e5-foto"><span>Mandei minha foto quando ele pediu<small>Uma foto de rosto, de preferência quadrada. Lembra: vai ficar pública.</small></span></label></li>
-          <li><label><input type="checkbox" data-k="e5-pr"><span>O Claude me mandou o link do PR<small>Algo como <code>github.com/kithara-tech/assintota/pull/12</code>.</small></span></label></li>
+          <li><label><input type="checkbox" data-k="e5-pr"><span>O Claude me mandou o link do PR<small>Algo como <code>github.com/kithara-tech/assintota-site/pull/12</code>.</small></span></label></li>
         </ul>
         <div class="dica"><b>Ele vai pedir permissão?</b> Às vezes o Claude Code mostra um botão para aprovar um passo (ex.: rodar um comando ou criar a branch). Se o pedido for sobre a sua pasta em <code>testes/</code>, pode aprovar. Se for algo fora disso, pergunte a ele “por que você precisa disso?”.</div>
       </div>
@@ -438,7 +438,7 @@ Siga as regras do CLAUDE.md. No final, me mande o link do Pull Request e me diga
         <p>Abra o link do PR. Em ~2 minutos aparece um comentário com o <b>link de preview</b> (com QR code, dá para abrir no celular).</p>
         <ul class="check">
           <li><label><input type="checkbox" data-k="e6-pr"><span>Abri o PR e vi a lista do que mudou<small>Aba “Files changed”: em verde, o que entrou. Não precisa entender o código.</small></span></label></li>
-          <li><label><input type="checkbox" data-k="e6-prev"><span>Abri o preview e vi minha página funcionando<small>Endereço do tipo <code>…/assintota/pr-preview/pr-12/testes/<span class="v-slug">seu-nome</span>/</code></small></span></label></li>
+          <li><label><input type="checkbox" data-k="e6-prev"><span>Abri o preview e vi minha página funcionando<small>Endereço do tipo <code>…/pr-preview/pr-12/testes/<span class="v-slug">seu-nome</span>/</code></small></span></label></li>
           <li><label><input type="checkbox" data-k="e6-ajuste"><span>Pedi pelo menos um ajuste ao Claude<small>Ex.: “deixa a frase mais curta” ou “troca a cor do botão para o vermelho da marca”. Ele atualiza o mesmo PR e o preview muda sozinho.</small></span></label></li>
           <li><label><input type="checkbox" data-k="e6-zap"><span>Mandei o link do PR para o Pablo revisar</span></label>
             <div class="acoes"><input id="pr-link" placeholder="cole o link do PR" style="min-height:44px;border:1px solid var(--regua);border-radius:999px;padding:0 14px;font:600 .9rem var(--f-texto);background:var(--papel);color:var(--grafite);min-width:0;flex:1 1 180px">
@@ -497,7 +497,7 @@ Antes de construir qualquer coisa, escreva testes/<span class="v-slug nome-var">
       <div class="acoes"><a class="btn zap" id="zap-ajuda" href="#" target="_blank" rel="noopener">Pedir ajuda ao Pablo no WhatsApp ↗</a></div>
 
       <div class="faq">
-        <details><summary>O repositório não aparece no Claude Code</summary><p>Seu convite da etapa 2 não foi aceito, ou o GitHub conectado no Claude Code é outra conta. Confira se você consegue abrir github.com/kithara-tech/assintota logado.</p></details>
+        <details><summary>O repositório não aparece no Claude Code</summary><p>Seu convite da etapa 2 não foi aceito, ou o GitHub conectado no Claude Code é outra conta. Confira se você consegue abrir github.com/kithara-tech/assintota-site logado.</p></details>
         <details><summary>O preview não apareceu no PR</summary><p>Espere 3 minutos e recarregue a página do PR. Se continuar sem o comentário com o link, mande o PR para o Pablo: às vezes a automação precisa de um empurrão.</p></details>
         <details><summary>O Claude quer mexer fora da minha pasta</summary><p>Diga “não, fique só em testes/<span class="v-slug">seu-nome</span>/” e, se for necessário mesmo, peça o relatório de ajuda.</p></details>
         <details><summary>Fiz algo errado. Quebrei o site?</summary><p>Não. Enquanto o Pablo não aprovar, nada muda no site oficial. E tudo tem histórico: dá para voltar qualquer coisa.</p></details>
