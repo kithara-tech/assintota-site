@@ -8,7 +8,7 @@ Gerado por `scripts/mapa.py` a partir dos `meta.json`, do `links.json` e do
 | Artefatos | 8 |
 | Links externos | 0 |
 | Pendências abertas | 0 |
-| Arquivos no repositório | 92 |
+| Arquivos no repositório | 93 |
 
 ## Pastas
 
