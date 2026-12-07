@@ -8,7 +8,7 @@ Gerado por `scripts/mapa.py` a partir dos `meta.json`, do `links.json` e do
 | Artefatos | 8 |
 | Links externos | 0 |
 | Pendências abertas | 0 |
-| Arquivos no repositório | 91 |
+| Arquivos no repositório | 92 |
 
 ## Pastas
 
@@ -54,6 +54,7 @@ Gerado por `scripts/mapa.py` a partir dos `meta.json`, do `links.json` e do
 | [`.gitignore`](.gitignore) | 29 B | o que nunca entra no git |
 | [`CLAUDE.md`](CLAUDE.md) | 1.4 KB | regras para agentes: privacidade e como arquivar artefato novo |
 | [`DESIGN.md`](DESIGN.md) | 10.9 KB | identidade visual: conceito, cor, tipo, logo, aplicações, divergências |
+| [`ONBOARDING.md`](ONBOARDING.md) | 3.0 KB |  |
 | [`README.md`](README.md) | 1.7 KB | porta de entrada: o que é a Assíntota e como usar este repositório |
 | [`app/app.css`](app/app.css) | 7.4 KB | o painel: layout (cores vêm de marca/tokens.css) |
 | [`app/app.js`](app/app.js) | 16.4 KB | o painel: lê o catálogo, salva pendências e links |
