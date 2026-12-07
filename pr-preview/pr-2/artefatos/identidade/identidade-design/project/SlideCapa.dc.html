@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Assíntota — Slide de capa</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#D9B8D3}a:hover{color:#F2EFE6}
+</style>
+</helmet>
+<div style="width: 1600px; height: 900px; box-sizing: border-box; background: #1C1520; position: relative; overflow: hidden; font-family: 'Manrope', sans-serif; color: #F2EFE6">
+  <svg viewBox="0 0 1600 900" width="1600" height="900" aria-hidden="true" style="position: absolute; left: 0; top: 0">
+    <line x1="0" y1="300" x2="1600" y2="300" stroke="#8C8592" stroke-width="2" stroke-dasharray="10 10"></line>
+    <line x1="0" y1="640" x2="1600" y2="640" stroke="#8C8592" stroke-width="2" stroke-dasharray="10 10"></line>
+    <path d="M96,72 C 300,240 640,286 1600,290" fill="none" stroke="#D9B8D3" stroke-width="6" stroke-linecap="round"></path>
+    <circle cx="96" cy="72" r="11" fill="#D9B8D3"></circle>
+    <path d="M0,650 C 1000,650 1280,664 1504,830" fill="none" stroke="#9D8FDB" stroke-width="6" stroke-linecap="round"></path>
+    <circle cx="1504" cy="830" r="11" fill="#9D8FDB"></circle>
+  </svg>
+  <div style="position: absolute; left: 96px; top: 360px; display: flex; flex-direction: column; gap: 18px">
+    <span style="font-family: 'IBM Plex Mono', monospace; font-size: 20px; letter-spacing: 0.04em; color: #D9B8D3">apresentação institucional · [mês/ano]</span>
+    <span style="font-size: 120px; line-height: 0.95; font-weight: 700; letter-spacing: -0.035em">assíntota</span>
+    <span style="font-family: 'IBM Plex Mono', monospace; font-size: 28px">do modelo ao chão de fábrica</span>
+  </div>
+  <div style="position: absolute; right: 96px; top: 64px; font-family: 'IBM Plex Mono', monospace; font-size: 16px; color: #BDB5C2">[nome do cliente]</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1600,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

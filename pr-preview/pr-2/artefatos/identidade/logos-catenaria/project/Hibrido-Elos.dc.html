@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Híbrido — Elos que convergem</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#3E4A5A}a:hover{color:#0F1B2D}
+</style>
+</helmet>
+<div style="width: 640px; height: 640px; box-sizing: border-box; background: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 36px; font-family: 'Sora', sans-serif; color: #0F1B2D">
+<svg width="440" height="166" viewBox="-24 -24 584 220" aria-hidden="true">
+<line x1="-24" y1="0" x2="560" y2="0" stroke="#8C97A4" stroke-width="2.5" stroke-dasharray="9 9"></line>
+<circle cx="0" cy="0" r="10" fill="#0F1B2D"></circle>
+<circle cx="40" cy="75.3" r="10" fill="#0F1B2D"></circle>
+<circle cx="80" cy="122.3" r="10" fill="#0F1B2D"></circle>
+<circle cx="120" cy="150.5" r="10" fill="#0F1B2D"></circle>
+<circle cx="160" cy="165.3" r="10" fill="#0F1B2D"></circle>
+<circle cx="200" cy="170" r="10" fill="#0F1B2D"></circle>
+<circle cx="240" cy="161.8" r="10" fill="{{accent}}"></circle>
+<circle cx="280" cy="139.5" r="9.2" fill="{{accent}}"></circle>
+<circle cx="320" cy="109" r="8.4" fill="{{accent}}"></circle>
+<circle cx="360" cy="77.1" r="7.5" fill="{{accent}}"></circle>
+<circle cx="400" cy="49.5" r="6.6" fill="{{accent}}"></circle>
+<circle cx="440" cy="28.7" r="5.6" fill="{{accent}}"></circle>
+<circle cx="480" cy="15.1" r="4.6" fill="{{accent}}"></circle>
+<circle cx="520" cy="7.2" r="3.6" fill="{{accent}}"></circle>
+</svg>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 10px">
+<div style="font-size: 60px; font-weight: 600; letter-spacing: -2px; line-height: 1">{{nome}}</div>
+<div style="font-size: 16px; font-weight: 500; color: #3E4A5A">Consultoria em otimização industrial</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"nome":{"editor":"enum","options":["Assíntota","Catenária"],"default":"Assíntota"},"accent":{"editor":"color","default":"#138A7E","options":["#138A7E","#B4622D","#2F5BEA","#0F1B2D"]},"$preview":{"width":640,"height":640}}'>
+class Component extends DCLogic {
+renderVals() {
+return { nome: this.props.nome ?? 'Assíntota', accent: this.props.accent ?? '#138A7E' };
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Assíntota — Slide de método</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#4B1C46}a:hover{color:#2E3033}
+</style>
+</helmet>
+<div style="width: 1600px; height: 900px; box-sizing: border-box; background: #F2EFE6; padding: 80px 96px; display: flex; flex-direction: column; justify-content: space-between; font-family: 'Manrope', sans-serif; color: #2E3033">
+  <div style="display: flex; justify-content: space-between; align-items: flex-start">
+    <div style="display: flex; flex-direction: column; gap: 12px">
+      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 18px; color: #5B4BB0">como trabalhamos</span>
+      <h2 style="margin: 0; font-size: 60px; line-height: 1.05; font-weight: 700; letter-spacing: -0.025em; color: #4B1C46">Quatro passos. Cada um mais perto.</h2>
+    </div>
+    <span style="font-family: 'IBM Plex Mono', monospace; font-size: 16px; color: #5E5B55">assíntota · 02</span>
+  </div>
+
+  <svg viewBox="0 0 1408 150" width="1408" height="150" aria-hidden="true">
+    <line x1="0" y1="120" x2="1408" y2="120" stroke="#6F6C66" stroke-width="2" stroke-dasharray="10 8"></line>
+    <path d="M20,10 C 300,80 700,108 1408,114" fill="none" stroke="#4B1C46" stroke-width="5" stroke-linecap="round"></path>
+    <circle cx="40" cy="20" r="12" fill="#4B1C46"></circle>
+    <circle cx="400" cy="86" r="12" fill="#4B1C46"></circle>
+    <circle cx="760" cy="104" r="12" fill="#9D8FDB"></circle>
+    <circle cx="1120" cy="111" r="12" fill="#9D8FDB"></circle>
+  </svg>
+
+  <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px">
+    <sc-for list="{{passos}}" as="p" hint-placeholder-count="4">
+      <div style="display: flex; flex-direction: column; gap: 12px">
+        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 18px; color: #5B4BB0">{{p.n}}</span>
+        <span style="font-size: 30px; font-weight: 700; color: #3A3D40">{{p.titulo}}</span>
+        <span style="font-size: 19px; line-height: 1.5; color: #3A3D40">{{p.texto}}</span>
+      </div>
+    </sc-for>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1600,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      passos: [
+        { n: '01', titulo: 'Diagnóstico', texto: 'Ir ao chão de fábrica, mapear o processo real e os dados que existem de fato.' },
+        { n: '02', titulo: 'Modelo', texto: 'Formular o problema: objetivo, restrições, variáveis. Validar com quem opera.' },
+        { n: '03', titulo: 'Piloto', texto: 'Rodar numa linha ou turno e medir contra a operação atual, não contra a teoria.' },
+        { n: '04', titulo: 'Escala', texto: 'Integrar aos sistemas da planta, treinar o time e monitorar o desvio do ótimo.' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

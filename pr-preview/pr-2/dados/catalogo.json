@@ -1,0 +1,725 @@
+{
+ "repo": "kithara-tech/assintota-site",
+ "publico": true,
+ "irmao": {},
+ "categorias": {
+  "identidade": "Identidade visual",
+  "apresentacoes": "Apresentações",
+  "documentos": "Documentos",
+  "paginas": "Páginas e análises"
+ },
+ "pastas": {
+  "artefatos": "cópia versionada de tudo que foi feito no claude.ai, uma pasta por artefato",
+  "marca": "logo em SVG e tokens de cor e fonte; a fonte da verdade visual",
+  "app": "o painel de gestão (HTML, CSS e JS puros, sem build)",
+  "dados": "gerado pelo scripts/mapa.py; não editar à mão",
+  "scripts": "mapa.py (gera o mapa) e painel.py (serve o app e salva edições)",
+  ".github": "CI (checagens) e CD (deploy do painel no GitHub Pages)"
+ },
+ "artefatos": [
+  {
+   "slug": "funil-high-ticket",
+   "categoria": "paginas",
+   "titulo": "Funil High Ticket Assíntota",
+   "tipo": "web",
+   "url": "https://claude.ai/artifact/Svk8F5e7VQ55yUDVUqQuTV",
+   "atualizado": "2026-11-15",
+   "resumo": "Funil comercial B2B high ticket em três etapas (topo: comercial gera desejo; meio: Belluci + TI mostram o software; fundo: pitch de R$30–50 mil e tentativa de contrato de exclusividade de R$100 mil), com roteiro de 5 passos. Sem capability db/state.",
+   "pasta": "artefatos/paginas/funil-high-ticket",
+   "principal": "artefatos/paginas/funil-high-ticket/index.html",
+   "arquivos": [
+    "index.html"
+   ]
+  },
+  {
+   "slug": "topo-de-funil",
+   "categoria": "apresentacoes",
+   "titulo": "Assíntota — Apresentação de topo de funil",
+   "tipo": "slides",
+   "url": "https://claude.ai/artifact/7ZjPMESzmVw29PdcR9CG5h",
+   "atualizado": "2026-11-15",
+   "resumo": "Apresentação institucional de primeira call (nov/2026) voltada à indústria química: quem somos, sócios, trajetória, gargalos, quatro frentes de otimização, método, ganhos (ainda em branco) e prova social do Operação Marítimo, fechando com convite para conversa de 30 minutos.",
+   "pasta": "artefatos/apresentacoes/topo-de-funil",
+   "principal": "artefatos/apresentacoes/topo-de-funil/roteiro.md",
+   "arquivos": [
+    "project/deck.css",
+    "project/deck.json",
+    "project/slides/cover.html",
+    "project/slides/equipe.html",
+    "project/slides/fazemos.html",
+    "project/slides/geramos.html",
+    "project/slides/metodo.html",
+    "project/slides/problema.html",
+    "project/slides/prova.html",
+    "project/slides/proximo.html",
+    "project/slides/quem.html",
+    "project/slides/trajetoria.html",
+    "roteiro.md"
+   ]
+  },
+  {
+   "slug": "logos-catenaria",
+   "categoria": "identidade",
+   "titulo": "Logos Catenária e Assíntota",
+   "tipo": "design",
+   "url": "https://claude.ai/artifact/MLkngAke65fxTdAoGefMC4",
+   "atualizado": "2026-10-25",
+   "resumo": "Canvas Design que compara o nome Catenária com Assíntota e híbridos (corrente, arco, elos, limite, quanto falta, convergência, vale), Space Grotesk/Sora, cobre e verde-água. Primeiro estudo; origem do símbolo 'Vale'.",
+   "pasta": "artefatos/identidade/logos-catenaria",
+   "principal": "artefatos/identidade/logos-catenaria/project/Assintota-Convergencia.dc.html",
+   "arquivos": [
+    "project/Assintota-Convergencia.dc.html",
+    "project/Assintota-Falta.dc.html",
+    "project/Assintota-Limite.dc.html",
+    "project/Catenaria-Arco.dc.html",
+    "project/Catenaria-Elos.dc.html",
+    "project/Hibrido-Arco.dc.html",
+    "project/Hibrido-Elos.dc.html",
+    "project/Hibrido-Vale.dc.html",
+    "project/Main.dc.html",
+    "project/canvas.json"
+   ]
+  },
+  {
+   "slug": "identidade-v1-cobre",
+   "categoria": "identidade",
+   "titulo": "Identidade Assíntota",
+   "tipo": "web",
+   "url": "https://claude.ai/artifact/FN5iKUJUdxayMVTDRdanHR",
+   "atualizado": "2026-10-25",
+   "resumo": "Proposta de identidade 'v1' (rascunho de 25 out 2026, anterior à v0.2): símbolo 'Vale' de curva única em cobre #B4622D sobre grafite/papel, Space Grotesk + IBM Plex Sans/Mono. Direção substituída.",
+   "pasta": "artefatos/identidade/identidade-v1-cobre",
+   "principal": "artefatos/identidade/identidade-v1-cobre/index.html",
+   "arquivos": [
+    "index.html"
+   ]
+  },
+  {
+   "slug": "logo",
+   "categoria": "identidade",
+   "titulo": "Assíntota — logo",
+   "tipo": "design",
+   "url": "https://claude.ai/artifact/VEVdaribedQKMDCZaYJrjE",
+   "atualizado": "2026-10-25",
+   "resumo": "Canvas Design com 12 estudos de logo em 4 rodadas (curva única, ícone, convergência, feixe, fio, linha de base, pontos, tracejado que encurta, régua, degradê), em azul/ciano, cobre e roxo/azul. Exploração.",
+   "pasta": "artefatos/identidade/logo",
+   "principal": "artefatos/identidade/logo/project/Base.dc.html",
+   "arquivos": [
+    "project/Base.dc.html",
+    "project/Chao.dc.html",
+    "project/Escuro.dc.html",
+    "project/Feixe.dc.html",
+    "project/Fio.dc.html",
+    "project/Gradiente.dc.html",
+    "project/Icone.dc.html",
+    "project/Main.dc.html",
+    "project/Pontos.dc.html",
+    "project/Regua.dc.html",
+    "project/Selo.dc.html",
+    "project/Zeno.dc.html",
+    "project/canvas.json"
+   ]
+  },
+  {
+   "slug": "direcoes-de-logo",
+   "categoria": "identidade",
+   "titulo": "Assíntota — direções de logo",
+   "tipo": "design",
+   "url": "https://claude.ai/artifact/STMrbyksJduwSiXjdikZk2",
+   "atualizado": "2026-10-25",
+   "resumo": "Canvas Design com cinco direções de logo (Vale refinado, Hipérbole, Convergência, Cauda do wordmark, Contínuo ao discreto) em DM Sans e roxo #5B2A86 / azul #3A78B5, mais teste de redução do ícone a 48/32/16 px. Exploração.",
+   "pasta": "artefatos/identidade/direcoes-de-logo",
+   "principal": "artefatos/identidade/direcoes-de-logo/project/Cauda.dc.html",
+   "arquivos": [
+    "project/Cauda.dc.html",
+    "project/Convergencia.dc.html",
+    "project/Discreto.dc.html",
+    "project/Hiperbole.dc.html",
+    "project/Main.dc.html",
+    "project/Reducao.dc.html",
+    "project/canvas.json"
+   ]
+  },
+  {
+   "slug": "identidade-design",
+   "categoria": "identidade",
+   "titulo": "Assíntota — Identidade",
+   "tipo": "design",
+   "url": "https://claude.ai/artifact/Vp89EvAvetCjR7Mpu9haR2",
+   "atualizado": "2026-10-25",
+   "resumo": "Canvas Design 'sistema de identidade v0.1' em ameixa #4B1C46 + lavanda #9D8FDB: conceito, logo e variações, cor e tipografia, cartões, banner LinkedIn, post, slides, site e capa de proposta A4. Base que a v0.2 recoloriu.",
+   "pasta": "artefatos/identidade/identidade-design",
+   "principal": "artefatos/identidade/identidade-design/project/Cartoes.dc.html",
+   "arquivos": [
+    "project/Cartoes.dc.html",
+    "project/Landing.dc.html",
+    "project/LinkedIn.dc.html",
+    "project/Logos.dc.html",
+    "project/Main.dc.html",
+    "project/Paleta.dc.html",
+    "project/Post.dc.html",
+    "project/Proposta.dc.html",
+    "project/SlideCapa.dc.html",
+    "project/SlideMetodo.dc.html",
+    "project/canvas.json"
+   ]
+  },
+  {
+   "slug": "identidade-v02-azul-vermelho",
+   "categoria": "identidade",
+   "titulo": "Assíntota · Identidade",
+   "tipo": "web",
+   "url": "https://claude.ai/artifact/Jedis4fu5vRdangskzSQRJ",
+   "atualizado": "2026-10-25",
+   "resumo": "Página de identidade v0.2 (out 2026): logo de duas curvas convergindo para duas retas tracejadas, paleta escolhida azul #1C3D8C + vermelho #B3362A (com quatro alternativas de tom), Manrope + IBM Plex Mono, aplicações e pendências para os sócios. Versão mais recente.",
+   "pasta": "artefatos/identidade/identidade-v02-azul-vermelho",
+   "principal": "artefatos/identidade/identidade-v02-azul-vermelho/index.html",
+   "arquivos": [
+    "index.html"
+   ]
+  }
+ ],
+ "links": [],
+ "pendencias": [],
+ "tokens": {
+  "versao": "v0.2 · out 2026",
+  "cores": [
+   {
+    "nome": "Primária",
+    "hex": "#1C3D8C",
+    "escuro": "#93B2F0",
+    "papel": "curva do modelo, títulos, rótulos, links"
+   },
+   {
+    "nome": "Secundária",
+    "hex": "#B3362A",
+    "escuro": "#EE8E7E",
+    "papel": "curva da operação, ponto de destaque"
+   },
+   {
+    "nome": "Grafite",
+    "hex": "#16181C",
+    "escuro": "#ECE9E2",
+    "papel": "texto"
+   },
+   {
+    "nome": "Papel",
+    "hex": "#F3F1EC",
+    "escuro": "#111317",
+    "papel": "fundo"
+   },
+   {
+    "nome": "Papel 2",
+    "hex": "#EAE7E0",
+    "escuro": "#181B20",
+    "papel": "placas e cartões"
+   },
+   {
+    "nome": "Cinza",
+    "hex": "#5A5C60",
+    "escuro": "#A2A3A3",
+    "papel": "tracejado, legendas"
+   },
+   {
+    "nome": "Régua",
+    "hex": "#CFCCC4",
+    "escuro": "#2F3238",
+    "papel": "filetes e bordas"
+   },
+   {
+    "nome": "Noite",
+    "hex": "#0F1217",
+    "escuro": "#07090C",
+    "papel": "fundo de slide, banner, cartão (frente)"
+   }
+  ],
+  "proporcao": {
+   "papel": 60,
+   "grafite": 22,
+   "primaria": 10,
+   "secundaria": 6,
+   "cinza": 2
+  },
+  "fontes": [
+   {
+    "familia": "Manrope",
+    "pesos": "400–800",
+    "uso": "nome, títulos e texto corrido",
+    "amostra": "assíntota"
+   },
+   {
+    "familia": "IBM Plex Mono",
+    "pesos": "400 e 500",
+    "uso": "lema, rótulos, números, trechos técnicos",
+    "amostra": "lim f(x) = L"
+   }
+  ]
+ },
+ "arquivos": [
+  {
+   "caminho": ".github/workflows/ci.yml",
+   "bytes": 992,
+   "descricao": "CI: JSON válido e mapa em dia"
+  },
+  {
+   "caminho": ".github/workflows/pages.yml",
+   "bytes": 1793,
+   "descricao": "publica o painel no GitHub Pages a cada push na main"
+  },
+  {
+   "caminho": ".github/workflows/preview.yml",
+   "bytes": 1203,
+   "descricao": ""
+  },
+  {
+   "caminho": ".gitignore",
+   "bytes": 29,
+   "descricao": "o que nunca entra no git"
+  },
+  {
+   "caminho": "CLAUDE.md",
+   "bytes": 1393,
+   "descricao": "regras para agentes: privacidade e como arquivar artefato novo"
+  },
+  {
+   "caminho": "CNAME",
+   "bytes": 24,
+   "descricao": ""
+  },
+  {
+   "caminho": "DESIGN.md",
+   "bytes": 11167,
+   "descricao": "identidade visual: conceito, cor, tipo, logo, aplicações, divergências"
+  },
+  {
+   "caminho": "ONBOARDING.md",
+   "bytes": 3034,
+   "descricao": ""
+  },
+  {
+   "caminho": "README.md",
+   "bytes": 1740,
+   "descricao": "porta de entrada: o que é a Assíntota e como usar este repositório"
+  },
+  {
+   "caminho": "app/app.css",
+   "bytes": 7585,
+   "descricao": "o painel: layout (cores vêm de marca/tokens.css)"
+  },
+  {
+   "caminho": "app/app.js",
+   "bytes": 16788,
+   "descricao": "o painel: lê o catálogo, salva pendências e links"
+  },
+  {
+   "caminho": "app/index.html",
+   "bytes": 4497,
+   "descricao": "o painel: abas e formulários"
+  },
+  {
+   "caminho": "artefatos/apresentacoes/topo-de-funil/meta.json",
+   "bytes": 961,
+   "descricao": "Assíntota — Apresentação de topo de funil"
+  },
+  {
+   "caminho": "artefatos/apresentacoes/topo-de-funil/project/deck.css",
+   "bytes": 3287,
+   "descricao": "Assíntota — Apresentação de topo de funil"
+  },
+  {
+   "caminho": "artefatos/apresentacoes/topo-de-funil/project/deck.json",
+   "bytes": 1103,
+   "descricao": "Assíntota — Apresentação de topo de funil"
+  },
+  {
+   "caminho": "artefatos/apresentacoes/topo-de-funil/project/slides/cover.html",
+   "bytes": 973,
+   "descricao": "Assíntota — Apresentação de topo de funil"
+  },
+  {
+   "caminho": "artefatos/apresentacoes/topo-de-funil/project/slides/equipe.html",
+   "bytes": 1203,
+   "descricao": "Assíntota — Apresentação de topo de funil"
+  },
+  {
+   "caminho": "artefatos/apresentacoes/topo-de-funil/project/slides/fazemos.html",
+   "bytes": 963,
+   "descricao": "Assíntota — Apresentação de topo de funil"
+  },
+  {
+   "caminho": "artefatos/apresentacoes/topo-de-funil/project/slides/geramos.html",
+   "bytes": 900,
+   "descricao": "Assíntota — Apresentação de topo de funil"
+  },
+  {
+   "caminho": "artefatos/apresentacoes/topo-de-funil/project/slides/metodo.html",
+   "bytes": 1046,
+   "descricao": "Assíntota — Apresentação de topo de funil"
+  },
+  {
+   "caminho": "artefatos/apresentacoes/topo-de-funil/project/slides/problema.html",
+   "bytes": 803,
+   "descricao": "Assíntota — Apresentação de topo de funil"
+  },
+  {
+   "caminho": "artefatos/apresentacoes/topo-de-funil/project/slides/prova.html",
+   "bytes": 870,
+   "descricao": "Assíntota — Apresentação de topo de funil"
+  },
+  {
+   "caminho": "artefatos/apresentacoes/topo-de-funil/project/slides/proximo.html",
+   "bytes": 1009,
+   "descricao": "Assíntota — Apresentação de topo de funil"
+  },
+  {
+   "caminho": "artefatos/apresentacoes/topo-de-funil/project/slides/quem.html",
+   "bytes": 1046,
+   "descricao": "Assíntota — Apresentação de topo de funil"
+  },
+  {
+   "caminho": "artefatos/apresentacoes/topo-de-funil/project/slides/trajetoria.html",
+   "bytes": 1001,
+   "descricao": "Assíntota — Apresentação de topo de funil"
+  },
+  {
+   "caminho": "artefatos/apresentacoes/topo-de-funil/roteiro.md",
+   "bytes": 6520,
+   "descricao": "Assíntota — Apresentação de topo de funil"
+  },
+  {
+   "caminho": "artefatos/identidade/direcoes-de-logo/meta.json",
+   "bytes": 677,
+   "descricao": "Assíntota — direções de logo"
+  },
+  {
+   "caminho": "artefatos/identidade/direcoes-de-logo/project/Cauda.dc.html",
+   "bytes": 1762,
+   "descricao": "Assíntota — direções de logo"
+  },
+  {
+   "caminho": "artefatos/identidade/direcoes-de-logo/project/Convergencia.dc.html",
+   "bytes": 2402,
+   "descricao": "Assíntota — direções de logo"
+  },
+  {
+   "caminho": "artefatos/identidade/direcoes-de-logo/project/Discreto.dc.html",
+   "bytes": 2014,
+   "descricao": "Assíntota — direções de logo"
+  },
+  {
+   "caminho": "artefatos/identidade/direcoes-de-logo/project/Hiperbole.dc.html",
+   "bytes": 1814,
+   "descricao": "Assíntota — direções de logo"
+  },
+  {
+   "caminho": "artefatos/identidade/direcoes-de-logo/project/Main.dc.html",
+   "bytes": 1769,
+   "descricao": "Assíntota — direções de logo"
+  },
+  {
+   "caminho": "artefatos/identidade/direcoes-de-logo/project/Reducao.dc.html",
+   "bytes": 8844,
+   "descricao": "Assíntota — direções de logo"
+  },
+  {
+   "caminho": "artefatos/identidade/direcoes-de-logo/project/canvas.json",
+   "bytes": 922,
+   "descricao": "Assíntota — direções de logo"
+  },
+  {
+   "caminho": "artefatos/identidade/identidade-design/meta.json",
+   "bytes": 780,
+   "descricao": "Assíntota — Identidade"
+  },
+  {
+   "caminho": "artefatos/identidade/identidade-design/project/Cartoes.dc.html",
+   "bytes": 5434,
+   "descricao": "Assíntota — Identidade"
+  },
+  {
+   "caminho": "artefatos/identidade/identidade-design/project/Landing.dc.html",
+   "bytes": 9143,
+   "descricao": "Assíntota — Identidade"
+  },
+  {
+   "caminho": "artefatos/identidade/identidade-design/project/LinkedIn.dc.html",
+   "bytes": 1922,
+   "descricao": "Assíntota — Identidade"
+  },
+  {
+   "caminho": "artefatos/identidade/identidade-design/project/Logos.dc.html",
+   "bytes": 10679,
+   "descricao": "Assíntota — Identidade"
+  },
+  {
+   "caminho": "artefatos/identidade/identidade-design/project/Main.dc.html",
+   "bytes": 4493,
+   "descricao": "Assíntota — Identidade"
+  },
+  {
+   "caminho": "artefatos/identidade/identidade-design/project/Paleta.dc.html",
+   "bytes": 6582,
+   "descricao": "Assíntota — Identidade"
+  },
+  {
+   "caminho": "artefatos/identidade/identidade-design/project/Post.dc.html",
+   "bytes": 3561,
+   "descricao": "Assíntota — Identidade"
+  },
+  {
+   "caminho": "artefatos/identidade/identidade-design/project/Proposta.dc.html",
+   "bytes": 3321,
+   "descricao": "Assíntota — Identidade"
+  },
+  {
+   "caminho": "artefatos/identidade/identidade-design/project/SlideCapa.dc.html",
+   "bytes": 2195,
+   "descricao": "Assíntota — Identidade"
+  },
+  {
+   "caminho": "artefatos/identidade/identidade-design/project/SlideMetodo.dc.html",
+   "bytes": 3107,
+   "descricao": "Assíntota — Identidade"
+  },
+  {
+   "caminho": "artefatos/identidade/identidade-design/project/canvas.json",
+   "bytes": 1347,
+   "descricao": "Assíntota — Identidade"
+  },
+  {
+   "caminho": "artefatos/identidade/identidade-v02-azul-vermelho/index.html",
+   "bytes": 36281,
+   "descricao": "Assíntota · Identidade"
+  },
+  {
+   "caminho": "artefatos/identidade/identidade-v02-azul-vermelho/meta.json",
+   "bytes": 507,
+   "descricao": "Assíntota · Identidade"
+  },
+  {
+   "caminho": "artefatos/identidade/identidade-v1-cobre/index.html",
+   "bytes": 14543,
+   "descricao": "Identidade Assíntota"
+  },
+  {
+   "caminho": "artefatos/identidade/identidade-v1-cobre/meta.json",
+   "bytes": 434,
+   "descricao": "Identidade Assíntota"
+  },
+  {
+   "caminho": "artefatos/identidade/logo/meta.json",
+   "bytes": 801,
+   "descricao": "Assíntota — logo"
+  },
+  {
+   "caminho": "artefatos/identidade/logo/project/Base.dc.html",
+   "bytes": 1711,
+   "descricao": "Assíntota — logo"
+  },
+  {
+   "caminho": "artefatos/identidade/logo/project/Chao.dc.html",
+   "bytes": 1824,
+   "descricao": "Assíntota — logo"
+  },
+  {
+   "caminho": "artefatos/identidade/logo/project/Escuro.dc.html",
+   "bytes": 1609,
+   "descricao": "Assíntota — logo"
+  },
+  {
+   "caminho": "artefatos/identidade/logo/project/Feixe.dc.html",
+   "bytes": 2159,
+   "descricao": "Assíntota — logo"
+  },
+  {
+   "caminho": "artefatos/identidade/logo/project/Fio.dc.html",
+   "bytes": 2084,
+   "descricao": "Assíntota — logo"
+  },
+  {
+   "caminho": "artefatos/identidade/logo/project/Gradiente.dc.html",
+   "bytes": 2348,
+   "descricao": "Assíntota — logo"
+  },
+  {
+   "caminho": "artefatos/identidade/logo/project/Icone.dc.html",
+   "bytes": 1737,
+   "descricao": "Assíntota — logo"
+  },
+  {
+   "caminho": "artefatos/identidade/logo/project/Main.dc.html",
+   "bytes": 1659,
+   "descricao": "Assíntota — logo"
+  },
+  {
+   "caminho": "artefatos/identidade/logo/project/Pontos.dc.html",
+   "bytes": 1883,
+   "descricao": "Assíntota — logo"
+  },
+  {
+   "caminho": "artefatos/identidade/logo/project/Regua.dc.html",
+   "bytes": 2263,
+   "descricao": "Assíntota — logo"
+  },
+  {
+   "caminho": "artefatos/identidade/logo/project/Selo.dc.html",
+   "bytes": 1745,
+   "descricao": "Assíntota — logo"
+  },
+  {
+   "caminho": "artefatos/identidade/logo/project/Zeno.dc.html",
+   "bytes": 2265,
+   "descricao": "Assíntota — logo"
+  },
+  {
+   "caminho": "artefatos/identidade/logo/project/canvas.json",
+   "bytes": 1794,
+   "descricao": "Assíntota — logo"
+  },
+  {
+   "caminho": "artefatos/identidade/logos-catenaria/meta.json",
+   "bytes": 811,
+   "descricao": "Logos Catenária e Assíntota"
+  },
+  {
+   "caminho": "artefatos/identidade/logos-catenaria/project/Assintota-Convergencia.dc.html",
+   "bytes": 2500,
+   "descricao": "Logos Catenária e Assíntota"
+  },
+  {
+   "caminho": "artefatos/identidade/logos-catenaria/project/Assintota-Falta.dc.html",
+   "bytes": 2154,
+   "descricao": "Logos Catenária e Assíntota"
+  },
+  {
+   "caminho": "artefatos/identidade/logos-catenaria/project/Assintota-Limite.dc.html",
+   "bytes": 1978,
+   "descricao": "Logos Catenária e Assíntota"
+  },
+  {
+   "caminho": "artefatos/identidade/logos-catenaria/project/Catenaria-Arco.dc.html",
+   "bytes": 2146,
+   "descricao": "Logos Catenária e Assíntota"
+  },
+  {
+   "caminho": "artefatos/identidade/logos-catenaria/project/Catenaria-Elos.dc.html",
+   "bytes": 2529,
+   "descricao": "Logos Catenária e Assíntota"
+  },
+  {
+   "caminho": "artefatos/identidade/logos-catenaria/project/Hibrido-Arco.dc.html",
+   "bytes": 2553,
+   "descricao": "Logos Catenária e Assíntota"
+  },
+  {
+   "caminho": "artefatos/identidade/logos-catenaria/project/Hibrido-Elos.dc.html",
+   "bytes": 2468,
+   "descricao": "Logos Catenária e Assíntota"
+  },
+  {
+   "caminho": "artefatos/identidade/logos-catenaria/project/Hibrido-Vale.dc.html",
+   "bytes": 2630,
+   "descricao": "Logos Catenária e Assíntota"
+  },
+  {
+   "caminho": "artefatos/identidade/logos-catenaria/project/Main.dc.html",
+   "bytes": 2215,
+   "descricao": "Logos Catenária e Assíntota"
+  },
+  {
+   "caminho": "artefatos/identidade/logos-catenaria/project/canvas.json",
+   "bytes": 2262,
+   "descricao": "Logos Catenária e Assíntota"
+  },
+  {
+   "caminho": "artefatos/paginas/funil-high-ticket/index.html",
+   "bytes": 17299,
+   "descricao": "Funil High Ticket Assíntota"
+  },
+  {
+   "caminho": "artefatos/paginas/funil-high-ticket/meta.json",
+   "bytes": 487,
+   "descricao": "Funil High Ticket Assíntota"
+  },
+  {
+   "caminho": "index.html",
+   "bytes": 261,
+   "descricao": "raiz do site: redireciona para app/"
+  },
+  {
+   "caminho": "marca/assintota-chapada.svg",
+   "bytes": 1180,
+   "descricao": "logo pronto (ver DESIGN.md › Logo)"
+  },
+  {
+   "caminho": "marca/assintota-favicon-32.svg",
+   "bytes": 326,
+   "descricao": "logo pronto (ver DESIGN.md › Logo)"
+  },
+  {
+   "caminho": "marca/assintota-favicon.svg",
+   "bytes": 372,
+   "descricao": "logo pronto (ver DESIGN.md › Logo)"
+  },
+  {
+   "caminho": "marca/assintota-horizontal.svg",
+   "bytes": 536,
+   "descricao": "logo pronto (ver DESIGN.md › Logo)"
+  },
+  {
+   "caminho": "marca/assintota-icone-app.svg",
+   "bytes": 496,
+   "descricao": "logo pronto (ver DESIGN.md › Logo)"
+  },
+  {
+   "caminho": "marca/assintota-principal-noturna.svg",
+   "bytes": 1136,
+   "descricao": "logo pronto (ver DESIGN.md › Logo)"
+  },
+  {
+   "caminho": "marca/assintota-principal.svg",
+   "bytes": 1086,
+   "descricao": "logo pronto (ver DESIGN.md › Logo)"
+  },
+  {
+   "caminho": "marca/assintota-simbolo-vale.svg",
+   "bytes": 484,
+   "descricao": "logo pronto (ver DESIGN.md › Logo)"
+  },
+  {
+   "caminho": "marca/tokens.css",
+   "bytes": 1074,
+   "descricao": "variáveis CSS da identidade (claro e escuro)"
+  },
+  {
+   "caminho": "marca/tokens.json",
+   "bytes": 1210,
+   "descricao": "as mesmas cores e fontes, para o painel e scripts"
+  },
+  {
+   "caminho": "onboarding/index.html",
+   "bytes": 52056,
+   "descricao": ""
+  },
+  {
+   "caminho": "projeto.json",
+   "bytes": 63,
+   "descricao": "qual repositório é este (interno ou site) e o link do outro"
+  },
+  {
+   "caminho": "scripts/mapa.py",
+   "bytes": 9621,
+   "descricao": "gera dados/catalogo.json e MAPA.md; --checa é o que a CI roda"
+  },
+  {
+   "caminho": "testes/README.md",
+   "bytes": 545,
+   "descricao": ""
+  },
+  {
+   "caminho": "testes/modelo/index.html",
+   "bytes": 2088,
+   "descricao": ""
+  }
+ ]
+}

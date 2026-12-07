@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Funil High Ticket Assíntota</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: papel sóbrio, abas horizontais; o funil é desenhado com as duas cores da marca nas paredes e tracejados de assíntota entre as etapas. */
+:root{
+  --paper:#F3F1EC; --paper-2:#EAE7E0; --ink:#16181C; --muted:#5A5C60; --rule:#CFCCC4;
+  --c1:#1C3D8C; --c2:#B3362A; --on-c1:#F3F1EC;
+  --f-display:"Manrope","Helvetica Neue",Arial,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#111317; --paper-2:#181B20; --ink:#ECE9E2; --muted:#A2A3A3; --rule:#2F3238;
+    --c1:#93B2F0; --c2:#EE8E7E; --on-c1:#0F1217; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#111317; --paper-2:#181B20; --ink:#ECE9E2; --muted:#A2A3A3; --rule:#2F3238;
+  --c1:#93B2F0; --c2:#EE8E7E; --on-c1:#0F1217; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-display);font-size:16px;line-height:1.5}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}
+h1,h2,h3{letter-spacing:-0.02em;text-wrap:balance}
+.mono{font-family:var(--f-mono)}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.04em;color:var(--muted)}
+:focus-visible{outline:2px solid var(--c1);outline-offset:2px}
+
+/* topo */
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 0 10px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;letter-spacing:-0.02em}
+.brand svg{width:44px;height:auto;flex:none}
+
+/* abas */
+.tabs-bar{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--rule)}
+.tabs{display:flex;gap:4px;overflow-x:auto;padding:8px 16px;max-width:760px;margin:0 auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;font:600 14px var(--f-display);color:var(--ink);background:transparent;border:1px solid transparent;border-radius:999px;padding:0 14px;min-height:44px;cursor:pointer;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.tabs button .n{font:500 11px var(--f-mono);color:var(--muted)}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--paper)}
+.tabs button[aria-selected="true"] .n{color:var(--paper);opacity:.7}
+
+/* vistas */
+.view{padding:24px 0 8px;display:flex;flex-direction:column;gap:20px}
+.view[hidden]{display:none}
+.head{display:flex;flex-direction:column;gap:8px}
+.head h1,.head h2{font-size:clamp(28px,8vw,40px);line-height:1.08;font-weight:800;color:var(--c1)}
+.lead{font-size:16px;color:var(--ink);max-width:56ch}
+
+/* funil */
+.funnel-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+.funnel{width:100%;max-width:420px;margin:0 auto;display:block}
+.funnel .band{fill:var(--paper-2);cursor:pointer}
+.funnel a:hover .band,.funnel a:focus-visible .band{fill:var(--rule)}
+.funnel .dash{stroke:var(--muted);stroke-width:1.5;stroke-dasharray:6 6;fill:none}
+.funnel .w1{stroke:var(--c1);stroke-width:4;stroke-linecap:round;fill:none}
+.funnel .w2{stroke:var(--c2);stroke-width:4;stroke-linecap:round;fill:none}
+.funnel .d1{fill:var(--c1)} .funnel .d2{fill:var(--c2)}
+.funnel .num{font:500 10px var(--f-mono);fill:var(--muted);letter-spacing:.06em}
+.funnel .ttl{font:800 22px var(--f-display);fill:var(--ink);letter-spacing:-0.5px}
+.funnel .sub{font:500 10.5px var(--f-mono);fill:var(--muted)}
+.funnel a{text-decoration:none}
+
+.facts{display:grid;grid-template-columns:minmax(0,1fr);gap:0;border-top:1px solid var(--rule)}
+.fact{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:12px 0;border-bottom:1px solid var(--rule)}
+.fact span{font-size:14px;color:var(--muted)}
+.fact b{font:500 15px var(--f-mono);font-variant-numeric:tabular-nums;text-align:right}
+
+.sum{display:flex;flex-direction:column;gap:10px}
+.sum a{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;text-decoration:none;color:var(--ink);background:var(--paper-2);border:1px solid var(--rule);border-radius:10px;padding:14px;min-height:44px}
+.sum a .k{font:500 11px var(--f-mono);color:var(--muted)}
+.sum a b{display:block;font-size:16px}
+.sum a p{font-size:14px;color:var(--muted)}
+.sum a .go{font:500 16px var(--f-mono);color:var(--c1)}
+
+/* etapa */
+.who{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:500 12px var(--f-mono);border:1px solid var(--rule);border-radius:999px;padding:5px 10px;color:var(--ink)}
+.chip.c1{border-color:var(--c1);color:var(--c1)}
+.chip.c2{border-color:var(--c2);color:var(--c2)}
+.theme{font-size:20px;font-weight:700;line-height:1.25;letter-spacing:-0.01em}
+.group{border-top:1px solid var(--rule);padding-top:14px;display:flex;flex-direction:column;gap:10px}
+.group .key{display:flex;align-items:center;gap:10px;font:500 12px var(--f-mono);color:var(--muted)}
+.group .key i{display:inline-block;width:24px;border-top:3px solid var(--c1)}
+.group .key i.k2{border-top-color:var(--c2)}
+.group ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+.group li{background:var(--paper-2);border:1px solid var(--rule);border-radius:10px;padding:12px 14px;font-size:16px;font-weight:600}
+.group li small{display:block;font-weight:400;font-size:14px;color:var(--muted);margin-top:2px}
+.price{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border:1px solid var(--c1);border-radius:10px;padding:14px}
+.price span{font-size:14px;color:var(--muted)}
+.price b{font:500 18px var(--f-mono);color:var(--c1);font-variant-numeric:tabular-nums}
+.price.alt{border-color:var(--c2)} .price.alt b{color:var(--c2)}
+
+/* roteiro */
+.steps{list-style:none;display:flex;flex-direction:column;gap:0;border-top:1px solid var(--rule)}
+.steps li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;padding:16px 0;border-bottom:1px solid var(--rule);align-items:start}
+.steps .n{font:500 14px var(--f-mono);color:var(--c1);padding-top:2px}
+.steps b{display:block;font-size:17px;line-height:1.3}
+.steps .tag{display:inline-block;margin-top:8px}
+
+/* rodapé de navegação */
+.pager{display:flex;justify-content:space-between;gap:12px;padding:20px 0 8px}
+.pager button{font:600 14px var(--f-display);color:var(--ink);background:transparent;border:1px solid var(--rule);border-radius:999px;min-height:44px;padding:0 16px;cursor:pointer}
+.pager button:disabled{opacity:.35;cursor:default}
+.pager button.next{background:var(--c1);color:var(--on-c1);border-color:var(--c1)}
+footer{padding:20px 0 32px;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;font:400 12px var(--f-mono);color:var(--muted)}
+
+@media (min-width:720px){
+  .funnel-grid{grid-template-columns:minmax(0,420px) minmax(0,1fr);align-items:center;gap:32px}
+  .groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+}
+.groups{display:flex;flex-direction:column;gap:20px}
+@media (min-width:720px){ .groups{display:grid} }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <span class="brand">
+      <svg viewBox="0 0 116 60" aria-hidden="true"><line x1="2" y1="14" x2="114" y2="14" stroke="currentColor" stroke-opacity=".45" stroke-width="2" stroke-dasharray="5 5"/><path d="M8,14 C 26,14 30,54 56,54 C 82,54 92,20 112,16" fill="none" stroke="var(--c1)" stroke-width="6" stroke-linecap="round"/><circle cx="56" cy="54" r="5" fill="var(--c2)"/></svg>
+      assíntota
+    </span>
+    <span class="eyebrow">estratégia comercial · B2B</span>
+  </header>
+</div>
+
+<div class="tabs-bar">
+  <nav class="tabs" role="tablist" aria-label="Seções do funil">
+    <button type="button" role="tab" id="tab-funil" data-view="funil" aria-selected="true">Funil</button>
+    <button type="button" role="tab" id="tab-topo" data-view="topo" aria-selected="false"><span class="n">01</span>Topo</button>
+    <button type="button" role="tab" id="tab-meio" data-view="meio" aria-selected="false"><span class="n">02</span>Meio</button>
+    <button type="button" role="tab" id="tab-fundo" data-view="fundo" aria-selected="false"><span class="n">03</span>Fundo</button>
+    <button type="button" role="tab" id="tab-roteiro" data-view="roteiro" aria-selected="false">Roteiro</button>
+  </nav>
+</div>
+
+<main class="wrap">
+
+  <!-- FUNIL -->
+  <section class="view" id="view-funil" role="tabpanel" aria-labelledby="tab-funil">
+    <div class="head">
+      <span class="eyebrow">high ticket · R$ 30 a 50 mil</span>
+      <h1>Funil high ticket</h1>
+      <p class="lead">Três etapas até o fechamento. Toque em uma etapa para ver o que acontece nela.</p>
+    </div>
+
+    <div class="funnel-grid">
+      <svg class="funnel" viewBox="0 0 360 332" role="img" aria-label="Funil em três etapas: topo, meio e fundo">
+        <a href="#topo" data-go="topo" aria-label="Abrir etapa Topo">
+          <polygon class="band" points="10,10 350,10 313.5,113 46.5,113"/>
+          <text class="num" x="180" y="36" text-anchor="middle">01</text>
+          <text class="ttl" x="180" y="64" text-anchor="middle">Topo</text>
+          <text class="sub" x="180" y="84" text-anchor="middle">comercial · gerar desejo</text>
+        </a>
+        <a href="#meio" data-go="meio" aria-label="Abrir etapa Meio">
+          <polygon class="band" points="46.5,113 313.5,113 277,216 83,216"/>
+          <text class="num" x="180" y="139" text-anchor="middle">02</text>
+          <text class="ttl" x="180" y="167" text-anchor="middle">Meio</text>
+          <text class="sub" x="180" y="187" text-anchor="middle">Belluci + TI + comercial</text>
+        </a>
+        <a href="#fundo" data-go="fundo" aria-label="Abrir etapa Fundo">
+          <polygon class="band" points="83,216 277,216 240,320 120,320"/>
+          <text class="num" x="180" y="242" text-anchor="middle">03</text>
+          <text class="ttl" x="180" y="270" text-anchor="middle">Fundo</text>
+          <text class="sub" x="180" y="290" text-anchor="middle">pitch · R$ 30–50 mil</text>
+        </a>
+        <line class="dash" x1="0" y1="113" x2="360" y2="113"/>
+        <line class="dash" x1="0" y1="216" x2="360" y2="216"/>
+        <line class="w1" x1="10" y1="10" x2="120" y2="320"/>
+        <line class="w2" x1="350" y1="10" x2="240" y2="320"/>
+        <circle class="d1" cx="10" cy="10" r="6"/>
+        <circle class="d2" cx="240" cy="320" r="6"/>
+      </svg>
+
+      <div class="facts">
+        <div class="fact"><span>Ticket do pitch</span><b>R$ 30–50 mil</b></div>
+        <div class="fact"><span>Contrato de exclusividade</span><b>R$ 100 mil</b></div>
+        <div class="fact"><span>Regra em toda etapa</span><b>mostrar autoridade</b></div>
+      </div>
+    </div>
+
+    <div class="sum">
+      <a href="#topo" data-go="topo"><span class="k">01</span><span><b>Topo</b><p>Gerar desejo, entender o gargalo e apresentar a equipe.</p></span><span class="go" aria-hidden="true">→</span></a>
+      <a href="#meio" data-go="meio"><span class="k">02</span><span><b>Meio</b><p>Autoridade e tomada de decisão, com o software na prática.</p></span><span class="go" aria-hidden="true">→</span></a>
+      <a href="#fundo" data-go="fundo"><span class="k">03</span><span><b>Fundo</b><p>Pitch, tentativa de exclusividade e fechamento.</p></span><span class="go" aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <!-- TOPO -->
+  <section class="view" id="view-topo" role="tabpanel" aria-labelledby="tab-topo" hidden>
+    <div class="head">
+      <span class="eyebrow">etapa 01 de 03</span>
+      <h2>Topo</h2>
+      <div class="who"><span class="chip c1">quem conduz: comercial</span></div>
+    </div>
+    <p class="theme">Abrir a conversa, despertar interesse e mostrar quem somos.</p>
+    <div class="groups">
+      <div class="group">
+        <span class="key"><i></i>objetivos da conversa</span>
+        <ul>
+          <li>Gerar desejo</li>
+          <li>Entender o gargalo</li>
+          <li>Apresentar proposta</li>
+        </ul>
+      </div>
+      <div class="group">
+        <span class="key"><i class="k2"></i>o que apresentar</span>
+        <ul>
+          <li>Apresentação da equipe</li>
+          <li>Autoridade</li>
+          <li>Objeções do empresário</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- MEIO -->
+  <section class="view" id="view-meio" role="tabpanel" aria-labelledby="tab-meio" hidden>
+    <div class="head">
+      <span class="eyebrow">etapa 02 de 03</span>
+      <h2>Meio</h2>
+      <div class="who"><span class="chip c1">Belluci</span><span class="chip c1">TI</span><span class="chip">comercial</span></div>
+    </div>
+    <p class="theme">Autoridade + tomada de decisão.</p>
+    <div class="groups">
+      <div class="group">
+        <span class="key"><i></i>demonstração</span>
+        <ul>
+          <li>Mostrar o software na prática</li>
+        </ul>
+      </div>
+      <div class="group">
+        <span class="key"><i class="k2"></i>oferta</span>
+        <ul>
+          <li>Oferecer o software por completo<small>ou só uma parte dele</small></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- FUNDO -->
+  <section class="view" id="view-fundo" role="tabpanel" aria-labelledby="tab-fundo" hidden>
+    <div class="head">
+      <span class="eyebrow">etapa 03 de 03</span>
+      <h2>Fundo</h2>
+      <div class="who"><span class="chip c2">pitch</span></div>
+    </div>
+    <p class="theme">Apresentar o preço e fechar.</p>
+    <div class="price"><span>Pitch</span><b>R$ 30 a 50 mil</b></div>
+    <div class="price alt"><span>Contrato de exclusividade</span><b>R$ 100 mil</b></div>
+    <div class="groups">
+      <div class="group">
+        <span class="key"><i class="k2"></i>tentativa</span>
+        <ul>
+          <li>Tentar vender o contrato de exclusividade</li>
+        </ul>
+      </div>
+      <div class="group">
+        <span class="key"><i></i>fechamento</span>
+        <ul>
+          <li>Fechar a negociação<small>mediante análise da proposta</small></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROTEIRO -->
+  <section class="view" id="view-roteiro" role="tabpanel" aria-labelledby="tab-roteiro" hidden>
+    <div class="head">
+      <span class="eyebrow">passo a passo</span>
+      <h2>Roteiro</h2>
+      <p class="lead">A ordem de execução, do material de abertura ao fechamento.</p>
+    </div>
+    <ol class="steps">
+      <li><span class="n">1º</span><div><b>Montar um PPT de acordo com o topo de funil, com nossa foto e trajetória.</b><span class="chip tag">topo</span></div></li>
+      <li><span class="n">2º</span><div><b>Se o lead estiver aquecido, trazer o Belluci já para a primeira call.</b><span class="chip tag">topo → meio</span></div></li>
+      <li><span class="n">3º</span><div><b>Sempre mostrar autoridade no assunto.</b><span class="chip tag">todas as etapas</span></div></li>
+      <li><span class="n">4º</span><div><b>Mostrar o software.</b><span class="chip tag">meio</span></div></li>
+      <li><span class="n">5º</span><div><b>Finalizar a venda.</b><span class="chip tag">fundo</span></div></li>
+    </ol>
+  </section>
+
+  <div class="pager">
+    <button type="button" id="prev">← Anterior</button>
+    <button type="button" id="next" class="next">Próxima →</button>
+  </div>
+
+  <footer><span>assíntota · do modelo ao chão de fábrica</span><span>funil v1 · nov 2026</span></footer>
+</main>
+
+<script>
+(function(){
+  var ORDER = ['funil','topo','meio','fundo','roteiro'];
+  var current = 'funil';
+  var prev = document.getElementById('prev'), next = document.getElementById('next');
+  function show(name, setHash){
+    if(ORDER.indexOf(name) < 0) name = 'funil';
+    current = name;
+    ORDER.forEach(function(v){
+      document.getElementById('view-'+v).hidden = (v !== name);
+      var t = document.getElementById('tab-'+v);
+      t.setAttribute('aria-selected', v === name ? 'true' : 'false');
+      if(v === name && t.scrollIntoView){ try{ t.scrollIntoView({block:'nearest', inline:'center'}); }catch(e){} }
+    });
+    var i = ORDER.indexOf(name);
+    prev.disabled = (i === 0);
+    next.disabled = (i === ORDER.length - 1);
+    if(setHash){ try{ history.replaceState(null, '', '#'+name); }catch(e){} }
+    window.scrollTo(0, 0);
+  }
+  document.querySelectorAll('[data-view]').forEach(function(b){
+    b.addEventListener('click', function(){ show(b.getAttribute('data-view'), true); });
+  });
+  document.querySelectorAll('[data-go]').forEach(function(a){
+    a.addEventListener('click', function(e){ e.preventDefault(); show(a.getAttribute('data-go'), true); });
+  });
+  prev.addEventListener('click', function(){ var i = ORDER.indexOf(current); if(i > 0) show(ORDER[i-1], true); });
+  next.addEventListener('click', function(){ var i = ORDER.indexOf(current); if(i < ORDER.length-1) show(ORDER[i+1], true); });
+  window.addEventListener('hashchange', function(){ show((location.hash||'').replace('#',''), false); });
+  show((location.hash||'').replace('#','') || 'funil', false);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "titulo": "Logos Catenária e Assíntota",
+  "tipo": "design",
+  "url": "https://claude.ai/artifact/MLkngAke65fxTdAoGefMC4",
+  "atualizado": "2026-10-25",
+  "categoria": "identidade",
+  "resumo": "Canvas Design que compara o nome Catenária com Assíntota e híbridos (corrente, arco, elos, limite, quanto falta, convergência, vale), Space Grotesk/Sora, cobre e verde-água. Primeiro estudo; origem do símbolo 'Vale'.",
+  "arquivos": [
+    "project/Assintota-Convergencia.dc.html",
+    "project/Assintota-Falta.dc.html",
+    "project/Assintota-Limite.dc.html",
+    "project/Catenaria-Arco.dc.html",
+    "project/Catenaria-Elos.dc.html",
+    "project/Hibrido-Arco.dc.html",
+    "project/Hibrido-Elos.dc.html",
+    "project/Hibrido-Vale.dc.html",
+    "project/Main.dc.html",
+    "project/canvas.json"
+  ]
+}

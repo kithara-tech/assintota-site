@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 80" width="400" height="80" role="img" aria-label="Assíntota">
+  <line x1="4" y1="26" x2="112" y2="26" stroke="#5A5C60" stroke-width="2" stroke-dasharray="5 5"/>
+  <path d="M10,26 C 28,26 32,70 58,70 C 84,70 94,32 112,28" fill="none" stroke="#1C3D8C" stroke-width="7" stroke-linecap="round"/>
+  <text x="130" y="58" font-family="Manrope, &apos;Helvetica Neue&apos;, Arial, sans-serif" font-weight="700" font-size="44" letter-spacing="-1" fill="#16181C">assíntota</text>
+</svg>
