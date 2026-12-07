@@ -1,5 +1,5 @@
 # Prévia de cada Pull Request: publica o PR em
-#   https://kithara-tech.github.io/assintota-site/pr-preview/pr-<N>/
+#   https://painel.assintota.com.br/pr-preview/pr-<N>/
 # e comenta o link no PR. Some quando o PR fecha.
 # ATENÇÃO: a prévia também é PÚBLICA (mesma regra do pages.yml).
 name: Preview do PR
@@ -36,3 +36,4 @@ jobs:
           source-dir: _site
           preview-branch: gh-pages
           umbrella-dir: pr-preview
+          pages-base-url: painel.assintota.com.br   # link certo no comentário do PR

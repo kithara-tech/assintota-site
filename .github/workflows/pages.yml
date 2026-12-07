@@ -1,5 +1,5 @@
 # Publica o painel no GitHub Pages a cada push na main (branch gh-pages).
-#   https://kithara-tech.github.io/assintota-site/  ->  redireciona para app/
+#   https://painel.assintota.com.br/  ->  redireciona para app/
 # O repositório e o site são PÚBLICOS. O conteúdo vem do assintota-interno
 # (scripts/exporta-site.py); não commitar aqui nada que não esteja no site.json de lá.
 # Primeira vez: Settings -> Pages -> Source: "Deploy from a branch", branch gh-pages, pasta / (root).
@@ -33,7 +33,7 @@ jobs:
           python scripts/mapa.py --checa
           mkdir -p _site
           cp -r app dados artefatos marca onboarding testes _site/
-          cp index.html README.md DESIGN.md MAPA.md _site/
+          cp index.html README.md DESIGN.md MAPA.md CNAME _site/   # CNAME = domínio painel.assintota.com.br
           touch _site/.nojekyll
           # Cache-busting: o Pages segura CSS/JS por 10 min no navegador.
           V="${GITHUB_SHA::7}"

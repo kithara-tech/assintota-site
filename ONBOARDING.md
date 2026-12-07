@@ -2,7 +2,7 @@
 
 Para sócios e parceiros da Kithara/Assíntota que não são da área técnica.
 
-**Versão visual, com checklist e prompts prontos para copiar: <https://kithara-tech.github.io/assintota/onboarding/>** (código em [`onboarding/`](onboarding/)).
+**Versão visual, com checklist e prompts prontos para copiar: <https://painel.assintota.com.br/onboarding/>** (código em [`onboarding/`](onboarding/)).
 Você não vai escrever código: vai **pedir em português** ao Claude Code, e ele faz.
 O Pablo (CTO) revisa tudo antes de ir para o ar. Não tem como você quebrar nada.
 
