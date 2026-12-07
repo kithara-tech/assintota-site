@@ -8,7 +8,7 @@ Gerado por `scripts/mapa.py` a partir dos `meta.json`, do `links.json` e do
 | Artefatos | 8 |
 | Links externos | 0 |
 | Pendências abertas | 0 |
-| Arquivos no repositório | 91 |
+| Arquivos no repositório | 92 |
 
 ## Pastas
 
@@ -49,10 +49,11 @@ Gerado por `scripts/mapa.py` a partir dos `meta.json`, do `links.json` e do
 | Arquivo | Tamanho | De onde |
 |---|---|---|
 | [`.github/workflows/ci.yml`](.github/workflows/ci.yml) | 992 B | CI: JSON válido e mapa em dia |
-| [`.github/workflows/pages.yml`](.github/workflows/pages.yml) | 1.7 KB | publica o painel no GitHub Pages a cada push na main |
-| [`.github/workflows/preview.yml`](.github/workflows/preview.yml) | 1.1 KB |  |
+| [`.github/workflows/pages.yml`](.github/workflows/pages.yml) | 1.8 KB | publica o painel no GitHub Pages a cada push na main |
+| [`.github/workflows/preview.yml`](.github/workflows/preview.yml) | 1.2 KB |  |
 | [`.gitignore`](.gitignore) | 29 B | o que nunca entra no git |
 | [`CLAUDE.md`](CLAUDE.md) | 1.4 KB | regras para agentes: privacidade e como arquivar artefato novo |
+| [`CNAME`](CNAME) | 24 B |  |
 | [`DESIGN.md`](DESIGN.md) | 10.9 KB | identidade visual: conceito, cor, tipo, logo, aplicações, divergências |
 | [`README.md`](README.md) | 1.7 KB | porta de entrada: o que é a Assíntota e como usar este repositório |
 | [`app/app.css`](app/app.css) | 7.4 KB | o painel: layout (cores vêm de marca/tokens.css) |
@@ -137,5 +138,5 @@ Gerado por `scripts/mapa.py` a partir dos `meta.json`, do `links.json` e do
 | [`onboarding/index.html`](onboarding/index.html) | 50.8 KB |  |
 | [`projeto.json`](projeto.json) | 63 B | qual repositório é este (interno ou site) e o link do outro |
 | [`scripts/mapa.py`](scripts/mapa.py) | 9.4 KB | gera dados/catalogo.json e MAPA.md; --checa é o que a CI roda |
-| [`testes/README.md`](testes/README.md) | 554 B |  |
+| [`testes/README.md`](testes/README.md) | 545 B |  |
 | [`testes/modelo/index.html`](testes/modelo/index.html) | 2.0 KB |  |

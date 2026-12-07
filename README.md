@@ -2,7 +2,7 @@
 
 **Otimização, dados e software para a indústria — do modelo ao chão de fábrica.**
 
-**Painel: <https://kithara-tech.github.io/assintota-site/>** — atualiza sozinho a
+**Painel: <https://painel.assintota.com.br/>** — atualiza sozinho a
 cada push na `main`.
 
 Parte pública da Assíntota: a identidade visual e os materiais que podem
@@ -20,7 +20,7 @@ circular. Repositório e site são abertos.
 
 ```html
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="https://kithara-tech.github.io/assintota-site/marca/tokens.css">
+<link rel="stylesheet" href="https://painel.assintota.com.br/marca/tokens.css">
 ```
 
 Depois é usar `var(--c1)`, `var(--papel)`, `var(--f-texto)` etc. Regras de uso
