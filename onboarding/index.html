@@ -1,0 +1,661 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Onboarding — mexer na Assíntota com IA</title>
+<link rel="icon" href="../marca/assintota-favicon.svg">
+<link rel="stylesheet" href="../marca/tokens.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--papel);color:var(--grafite);font:16px/1.6 var(--f-texto);min-height:100svh}
+a{color:var(--c1)}
+code,kbd{font-family:var(--f-mono);font-size:.88em;background:var(--papel-2);padding:.1em .35em;border-radius:4px}
+::selection{background:var(--c1);color:var(--papel)}
+
+/* ---------- visual "Planta" (blueprint) ---------- */
+[data-visual="planta"] body{
+  background-color:#EEF2F8;
+  background-image:linear-gradient(rgba(28,61,140,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(28,61,140,.07) 1px,transparent 1px);
+  background-size:24px 24px}
+[data-visual="planta"] h1,[data-visual="planta"] h2,[data-visual="planta"] h3{font-family:var(--f-mono);letter-spacing:-.01em}
+[data-visual="planta"] .card,[data-visual="planta"] .etapa,[data-visual="planta"] .prompt{border-style:dashed}
+[data-visual="planta"] .hero{background:transparent}
+
+/* ---------- barra de topo ---------- */
+.topo{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--papel) 88%,transparent);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--regua)}
+.topo-in{display:flex;align-items:center;gap:12px;padding:10px 16px;max-width:1120px;margin:0 auto}
+.topo svg.logo{height:24px;width:auto;display:block;flex:none}
+.topo .esp{flex:1}
+.prog{height:3px;background:var(--regua)}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--c1),var(--c2));transition:width .4s}
+.btn-ic{min-width:44px;min-height:44px;border:1px solid var(--regua);background:transparent;color:var(--grafite);
+  border-radius:10px;font:600 .85rem var(--f-texto);padding:0 12px;cursor:pointer}
+.visuais{display:flex;border:1px solid var(--regua);border-radius:999px;overflow:hidden}
+.visuais button{min-height:36px;padding:0 10px;border:0;background:transparent;color:var(--cinza);font:600 .78rem var(--f-texto);cursor:pointer}
+.visuais button[aria-pressed="true"]{background:var(--c1);color:var(--papel)}
+@media (max-width:420px){.visuais button{padding:0 8px}}
+
+/* ---------- layout ---------- */
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+.grid{display:block}
+nav.sumario{display:none}
+@media (min-width:980px){
+  .grid{display:grid;grid-template-columns:230px 1fr;gap:48px}
+  nav.sumario{display:block;position:sticky;top:76px;align-self:start;padding:24px 0;max-height:calc(100vh - 90px);overflow:auto}
+  .gaveta-btn{display:none}
+}
+nav.sumario ol{list-style:none;counter-reset:s}
+nav.sumario a{display:flex;gap:10px;align-items:center;padding:7px 10px;border-radius:8px;color:var(--cinza);text-decoration:none;font-size:.9rem}
+nav.sumario a:hover{background:var(--papel-2)}
+nav.sumario a.ativo{color:var(--grafite);background:var(--papel-2);font-weight:700}
+nav.sumario a .bolinha{width:10px;height:10px;border-radius:50%;border:2px solid var(--regua);flex:none}
+nav.sumario a.feito .bolinha{background:var(--c1);border-color:var(--c1)}
+nav.sumario .titulo{font:500 .72rem var(--f-mono);text-transform:uppercase;letter-spacing:.08em;color:var(--cinza);padding:0 10px 8px}
+
+/* gaveta mobile */
+.gaveta{position:fixed;inset:0;z-index:40;display:none}
+.gaveta.aberta{display:block}
+.gaveta .fundo{position:absolute;inset:0;background:rgba(0,0,0,.35)}
+.gaveta nav{position:absolute;right:0;top:0;bottom:0;width:min(86vw,320px);background:var(--papel);padding:20px 12px;overflow:auto;display:block}
+
+main{padding-bottom:120px;min-width:0}
+section{padding:56px 0 8px;scroll-margin-top:64px}
+.rotulo{font:500 .74rem var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--c2)}
+h1{font-size:clamp(2.1rem,7vw,3.6rem);line-height:1.05;font-weight:800;letter-spacing:-.03em}
+h2{font-size:clamp(1.55rem,4.6vw,2.2rem);line-height:1.15;font-weight:800;letter-spacing:-.02em;margin:6px 0 12px}
+h3{font-size:1.1rem;font-weight:700;line-height:1.3}
+p.lead{font-size:1.08rem;color:var(--cinza);max-width:62ch}
+.mt{margin-top:16px}.mt2{margin-top:28px}
+
+/* ---------- hero ---------- */
+.hero{padding:40px 0 8px}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--c1),var(--c2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .curvas{width:100%;max-width:520px;height:auto;margin:18px 0 6px;display:block}
+.nome-box{margin-top:24px;padding:18px;border:1px solid var(--regua);border-radius:16px;background:var(--papel-2);max-width:520px}
+.nome-box label{font-weight:700;display:block;margin-bottom:8px}
+.nome-box input{width:100%;min-height:48px;border:1px solid var(--regua);border-radius:10px;padding:0 14px;font:600 1.05rem var(--f-texto);background:var(--papel);color:var(--grafite)}
+.nome-box input:focus{outline:2px solid var(--c1);outline-offset:1px}
+.nome-box small{display:block;margin-top:8px;color:var(--cinza)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chip{font:500 .8rem var(--f-mono);border:1px solid var(--regua);border-radius:999px;padding:6px 12px;color:var(--cinza)}
+
+/* ---------- fluxo ---------- */
+.fluxo{list-style:none;margin-top:24px;position:relative;display:grid;gap:12px}
+.fluxo li{position:relative;padding:16px 16px 16px 64px;border:1px solid var(--regua);border-radius:14px;background:var(--papel)}
+.fluxo li::before{content:attr(data-n);position:absolute;left:14px;top:14px;width:36px;height:36px;border-radius:50%;
+  display:grid;place-items:center;font:700 .95rem var(--f-mono);background:var(--c1);color:var(--papel)}
+.fluxo li.quem-pablo::before{background:var(--c2)}
+.fluxo li:not(:last-child)::after{content:"";position:absolute;left:31px;top:52px;bottom:-14px;width:2px;background:repeating-linear-gradient(var(--regua) 0 6px,transparent 6px 12px)}
+.fluxo b{display:block}
+.fluxo span{color:var(--cinza);font-size:.94rem}
+.legenda{display:flex;gap:16px;flex-wrap:wrap;margin-top:14px;font-size:.85rem;color:var(--cinza)}
+.legenda i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}
+
+/* ---------- analogia ---------- */
+.analogia{margin-top:24px;display:grid;gap:12px}
+@media (min-width:700px){.analogia{grid-template-columns:1fr auto 1fr auto 1fr;align-items:stretch}}
+.doc{border:1px solid var(--regua);border-radius:14px;padding:14px;background:var(--papel)}
+.doc .barra{display:flex;gap:5px;margin-bottom:10px}.doc .barra i{width:8px;height:8px;border-radius:50%;background:var(--regua)}
+.doc .linha{height:8px;border-radius:4px;background:var(--papel-2);margin:7px 0}
+.doc .linha.nova{background:color-mix(in srgb,var(--c2) 35%,transparent)}
+.doc .linha.ok{background:color-mix(in srgb,var(--c1) 35%,transparent)}
+.doc h4{font:700 .9rem var(--f-texto);margin-top:10px}
+.doc p{font-size:.85rem;color:var(--cinza)}
+.seta{display:grid;place-items:center;color:var(--cinza);font:500 .8rem var(--f-mono);text-align:center}
+@media (max-width:699px){.seta{transform:none;padding:2px 0}}
+
+/* ---------- cards do básico ---------- */
+.cards{display:grid;gap:12px;margin-top:22px}
+@media (min-width:640px){.cards{grid-template-columns:1fr 1fr}}
+.card{border:1px solid var(--regua);border-radius:16px;padding:18px;background:var(--papel)}
+.card .ic{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--c1) 12%,transparent);color:var(--c1);margin-bottom:12px}
+.card.verm .ic{background:color-mix(in srgb,var(--c2) 12%,transparent);color:var(--c2)}
+.card p{color:var(--cinza);font-size:.95rem;margin-top:6px}
+.card .ex{margin-top:10px;font-size:.88rem;border-left:3px solid var(--c2);padding-left:10px;color:var(--grafite)}
+
+/* ---------- combinados ---------- */
+.regras{display:grid;gap:10px;margin-top:20px}
+.regra{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:12px;background:var(--papel-2)}
+.regra .s{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:800}
+.regra.sim .s{background:var(--c1);color:var(--papel)}
+.regra.nao .s{background:var(--c2);color:var(--papel)}
+
+/* ---------- etapas / checklist ---------- */
+.etapa{border:1px solid var(--regua);border-radius:18px;padding:20px;margin-top:18px;background:var(--papel);position:relative}
+.etapa.completa{border-color:var(--c1);box-shadow:0 0 0 1px var(--c1) inset}
+.etapa-top{display:flex;gap:12px;align-items:flex-start}
+.etapa-n{flex:none;font:700 .8rem var(--f-mono);color:var(--papel);background:var(--grafite);border-radius:8px;padding:4px 8px}
+.etapa.completa .etapa-n{background:var(--c1)}
+.etapa .tempo{margin-left:auto;font:500 .75rem var(--f-mono);color:var(--cinza);white-space:nowrap}
+.etapa > p{color:var(--cinza);margin-top:8px}
+ul.check{list-style:none;margin-top:14px;display:grid;gap:8px}
+ul.check li label{display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:12px;cursor:pointer;min-height:44px;border:1px solid transparent}
+ul.check li label:hover{background:var(--papel-2)}
+ul.check input{appearance:none;-webkit-appearance:none;flex:none;width:24px;height:24px;border:2px solid var(--regua);border-radius:7px;margin-top:1px;display:grid;place-items:center;cursor:pointer;background:var(--papel)}
+ul.check input:checked{background:var(--c1);border-color:var(--c1)}
+ul.check input:checked::after{content:"";width:6px;height:11px;border:solid var(--papel);border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+ul.check input:checked + span{color:var(--cinza);text-decoration:line-through;text-decoration-color:var(--regua)}
+ul.check small{display:block;color:var(--cinza);font-size:.86rem;margin-top:2px;text-decoration:none}
+.acoes{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+a.btn,button.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;text-decoration:none;font:700 .9rem var(--f-texto);border:0;cursor:pointer;background:var(--c1);color:var(--papel)}
+a.btn.sec,button.btn.sec{background:transparent;color:var(--grafite);border:1px solid var(--regua)}
+a.btn.zap{background:#1f8f4e;color:#fff}
+
+/* prompt */
+.prompt{margin-top:14px;border:1px solid var(--regua);border-radius:14px;overflow:hidden;background:var(--papel-2)}
+.prompt-top{display:flex;align-items:center;gap:8px;padding:8px 8px 8px 14px;border-bottom:1px solid var(--regua)}
+.prompt-top span{font:500 .74rem var(--f-mono);text-transform:uppercase;letter-spacing:.08em;color:var(--cinza);flex:1}
+.prompt-top .onde{color:var(--c1)}
+.prompt pre{white-space:pre-wrap;word-break:break-word;padding:14px;font:400 .9rem/1.55 var(--f-mono);color:var(--grafite)}
+.copiar{min-height:36px;padding:0 14px;border-radius:999px;border:0;background:var(--grafite);color:var(--papel);font:700 .8rem var(--f-texto);cursor:pointer}
+.copiar.ok{background:var(--c1)}
+.nome-var{background:color-mix(in srgb,var(--c2) 18%,transparent);border-radius:4px;padding:0 3px}
+
+.dica{margin-top:14px;padding:12px 14px;border-radius:12px;border:1px dashed var(--regua);font-size:.92rem;color:var(--cinza)}
+.dica b{color:var(--grafite)}
+
+/* conectores */
+.conectores{display:grid;gap:8px;margin-top:12px}
+@media (min-width:640px){.conectores{grid-template-columns:1fr 1fr}}
+.con{display:flex;gap:10px;align-items:flex-start;padding:12px;border:1px solid var(--regua);border-radius:12px}
+.con b{display:block;font-size:.95rem}.con span{font-size:.85rem;color:var(--cinza)}
+.tag{font:500 .68rem var(--f-mono);text-transform:uppercase;letter-spacing:.06em;padding:2px 7px;border-radius:999px;border:1px solid var(--regua);color:var(--cinza);white-space:nowrap}
+.tag.forte{border-color:var(--c1);color:var(--c1)}
+
+/* missões */
+.missoes{display:grid;gap:12px;margin-top:18px}
+details.missao{border:1px solid var(--regua);border-radius:16px;background:var(--papel)}
+details.missao summary{list-style:none;cursor:pointer;padding:16px 18px;display:flex;gap:12px;align-items:center;min-height:56px}
+details.missao summary::-webkit-details-marker{display:none}
+details.missao summary .n{font:700 .8rem var(--f-mono);color:var(--c2)}
+details.missao summary .mais{margin-left:auto;font-weight:800;color:var(--cinza);transition:transform .2s}
+details.missao[open] summary .mais{transform:rotate(45deg)}
+details.missao .corpo{padding:0 18px 18px}
+details.missao .corpo > p{color:var(--cinza)}
+
+/* fim */
+.fim{margin-top:28px;padding:28px 22px;border-radius:20px;text-align:center;background:var(--noite);color:var(--sobre-noite);position:relative;overflow:hidden}
+.fim h3{font-size:1.5rem}
+.fim p{color:var(--cinza-noite);margin-top:8px}
+.fim .selo{font:500 .75rem var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:#EE8E7E}
+.fim.ganhou{background:linear-gradient(135deg,#1C3D8C,#B3362A)}
+.fim.ganhou p,.fim.ganhou .selo{color:#F3F1EC}
+.confete{position:absolute;width:8px;height:14px;top:-20px;border-radius:2px;animation:cai 2.4s linear forwards;pointer-events:none}
+@keyframes cai{to{transform:translateY(420px) rotate(540deg);opacity:0}}
+
+/* faq */
+.faq{margin-top:16px;display:grid;gap:8px}
+.faq details{border-bottom:1px solid var(--regua);padding:12px 0}
+.faq summary{cursor:pointer;font-weight:700;min-height:28px}
+.faq p{color:var(--cinza);margin-top:8px}
+
+footer{padding:40px 0;color:var(--cinza);font-size:.85rem;border-top:1px solid var(--regua);margin-top:56px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--grafite);color:var(--papel);padding:12px 18px;border-radius:999px;font-weight:700;font-size:.9rem;transition:transform .25s;z-index:50}
+.toast.on{transform:translateX(-50%) translateY(0)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <div class="topo-in">
+    <svg class="logo" viewBox="0 0 400 80" role="img" aria-label="Assíntota"><line x1="4" y1="26" x2="112" y2="26" stroke="var(--cinza)" stroke-width="2" stroke-dasharray="5 5"/><path d="M10,26 C 28,26 32,70 58,70 C 84,70 94,32 112,28" fill="none" stroke="var(--c1)" stroke-width="7" stroke-linecap="round"/><text x="130" y="58" font-family="Manrope,'Helvetica Neue',Arial,sans-serif" font-weight="700" font-size="44" letter-spacing="-1" fill="var(--grafite)">assíntota</text></svg>
+    <div class="esp"></div>
+    <div class="visuais" role="group" aria-label="Visual da página">
+      <button data-v="papel" aria-pressed="true">Papel</button>
+      <button data-v="noite" aria-pressed="false">Noite</button>
+      <button data-v="planta" aria-pressed="false">Planta</button>
+    </div>
+    <button class="btn-ic gaveta-btn" id="abrir-sumario" aria-label="Abrir sumário">☰</button>
+  </div>
+  <div class="prog" aria-hidden="true"><i id="barra"></i></div>
+</header>
+
+<div class="wrap grid">
+  <nav class="sumario" id="sumario" aria-label="Sumário">
+    <div class="titulo">Sua trilha · <span id="pct">0%</span></div>
+    <ol>
+      <li><a href="#comeco"><span class="bolinha"></span>Começo</a></li>
+      <li><a href="#fluxo"><span class="bolinha"></span>O que vai acontecer</a></li>
+      <li><a href="#basico"><span class="bolinha"></span>O básico em 8 palavras</a></li>
+      <li><a href="#combinados"><span class="bolinha"></span>Combinados</a></li>
+      <li><a href="#e1" data-etapa="e1"><span class="bolinha"></span>1 · Contas</a></li>
+      <li><a href="#e2" data-etapa="e2"><span class="bolinha"></span>2 · Entrar na equipe</a></li>
+      <li><a href="#e3" data-etapa="e3"><span class="bolinha"></span>3 · Seu Claude</a></li>
+      <li><a href="#e4" data-etapa="e4"><span class="bolinha"></span>4 · Claude Code</a></li>
+      <li><a href="#e5" data-etapa="e5"><span class="bolinha"></span>5 · Sua primeira tarefa</a></li>
+      <li><a href="#e6" data-etapa="e6"><span class="bolinha"></span>6 · Conferir</a></li>
+      <li><a href="#e7" data-etapa="e7"><span class="bolinha"></span>7 · No ar</a></li>
+      <li><a href="#missoes"><span class="bolinha"></span>Próximas missões</a></li>
+      <li><a href="#ajuda"><span class="bolinha"></span>Se travar</a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="comeco">
+      <div class="rotulo">Onboarding · colaboradores não técnicos</div>
+      <h1 class="mt">Do zero ao seu <em>primeiro código no ar</em>, sem programar.</h1>
+      <svg class="curvas" viewBox="0 0 520 90" aria-hidden="true">
+        <line x1="0" y1="14" x2="520" y2="14" stroke="var(--regua)" stroke-width="2" stroke-dasharray="8 8"/>
+        <line x1="0" y1="78" x2="520" y2="78" stroke="var(--regua)" stroke-width="2" stroke-dasharray="8 8"/>
+        <path d="M6 74 C 140 74, 200 22, 514 18" fill="none" stroke="var(--c1)" stroke-width="3"/>
+        <circle cx="6" cy="74" r="5" fill="var(--c1)"/>
+        <path d="M6 20 C 180 22, 330 70, 514 74" fill="none" stroke="var(--c2)" stroke-width="3"/>
+        <circle cx="514" cy="74" r="5" fill="var(--c2)"/>
+      </svg>
+      <p class="lead">Você vai pedir em português para uma IA, ela vai criar uma página de verdade no site da empresa, e o Pablo (CTO) aprova antes de ir para o ar. Não tem como quebrar nada. Leva uns 40 minutos.</p>
+      <div class="nome-box">
+        <label for="nome">Primeiro, seu nome</label>
+        <input id="nome" autocomplete="given-name" placeholder="Ex.: Daniel" maxlength="30">
+        <small>Os textos para copiar mais abaixo já vão sair com o seu nome. Seu progresso fica salvo neste navegador.</small>
+      </div>
+      <div class="chips"><span class="chip">~40 min</span><span class="chip">7 etapas</span><span class="chip">0 linhas de código escritas por você</span></div>
+    </section>
+
+    <!-- FLUXO -->
+    <section id="fluxo">
+      <div class="rotulo">O mapa</div>
+      <h2>O que vai acontecer, do começo ao fim</h2>
+      <p class="lead">Guarde esta imagem. Tudo o que você fizer daqui para frente é uma dessas caixinhas.</p>
+      <ol class="fluxo">
+        <li data-n="1"><b>Você pede</b><span>Escreve em português no Claude Code o que quer. Ex.: “uma página com minha foto”.</span></li>
+        <li data-n="2"><b>O Claude faz uma cópia de rascunho</b><span>Cria uma <em>branch</em>: seu espaço de rascunho. O site oficial não muda.</span></li>
+        <li data-n="3"><b>O Claude escreve o código</b><span>Ele segue as regras da empresa sozinho (estão num arquivo chamado <code>CLAUDE.md</code>).</span></li>
+        <li data-n="4"><b>O Claude abre um pedido de revisão</b><span>É o <em>Pull Request</em> (PR): “Pablo, olha minha mudança?”.</span></li>
+        <li data-n="5"><b>Aparece um link de prévia</b><span>Em ~2 minutos surge um <em>preview</em>: sua página funcionando, num link temporário.</span></li>
+        <li data-n="6" class="quem-pablo"><b>O Pablo revisa e aprova</b><span>Ele faz o <em>merge</em>: sua mudança entra no site oficial.</span></li>
+        <li data-n="7" class="quem-pablo"><b>Está no ar</b><span>Em ~1 minuto, qualquer pessoa com o link vê o que você fez.</span></li>
+      </ol>
+      <div class="legenda"><span><i style="background:var(--c1)"></i>você + Claude</span><span><i style="background:var(--c2)"></i>Pablo</span></div>
+    </section>
+
+    <!-- BÁSICO -->
+    <section id="basico">
+      <div class="rotulo">O básico</div>
+      <h2>8 palavras e você entende tudo</h2>
+      <p class="lead">Se você já usou o Google Docs com “sugerir edição”, você já entende o GitHub.</p>
+
+      <div class="analogia" aria-label="Analogia com Google Docs">
+        <div class="doc"><div class="barra"><i></i><i></i><i></i></div>
+          <div class="linha"></div><div class="linha" style="width:80%"></div><div class="linha"></div><div class="linha" style="width:60%"></div>
+          <h4>Documento oficial</h4><p>= a <b>main</b>, o site que está no ar</p></div>
+        <div class="seta">copia →</div>
+        <div class="doc"><div class="barra"><i></i><i></i><i></i></div>
+          <div class="linha"></div><div class="linha nova" style="width:80%"></div><div class="linha nova"></div><div class="linha" style="width:60%"></div>
+          <h4>Sua cópia com mudanças</h4><p>= a <b>branch</b>, seu rascunho</p></div>
+        <div class="seta">pede revisão →</div>
+        <div class="doc"><div class="barra"><i></i><i></i><i></i></div>
+          <div class="linha"></div><div class="linha ok" style="width:80%"></div><div class="linha ok"></div><div class="linha" style="width:60%"></div>
+          <h4>Sugestão aceita</h4><p>= <b>PR</b> + <b>merge</b>: entrou no oficial</p></div>
+      </div>
+
+      <div class="cards">
+        <div class="card"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a4 4 0 0 1 4 4v1a4 4 0 0 1 3 6 4 4 0 0 1-4 6H9a4 4 0 0 1-4-6 4 4 0 0 1 3-6V7a4 4 0 0 1 4-4z"/></svg></div>
+          <h3>IA (inteligência artificial)</h3><p>Um programa que entende e escreve texto. Ele não “sabe tudo”: ele prevê a melhor resposta com base no que você deu de contexto. Contexto bom = resultado bom.</p>
+          <div class="ex">Pedir “faz um site” dá algo genérico. Pedir “uma página com minha foto, meu papel na Assíntota e um botão de contato” dá o que você quer.</div></div>
+        <div class="card verm"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H8l-4 4z"/></svg></div>
+          <h3>Claude (o chat)</h3><p>A IA da Anthropic que você usa em <a href="https://claude.ai" target="_blank" rel="noopener">claude.ai</a>. Bom para pensar, escrever, pesquisar e tirar dúvida. Ele não mexe no site da empresa sozinho.</p></div>
+        <div class="card"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13 5l-2 14"/></svg></div>
+          <h3>Claude Code</h3><p>O mesmo Claude, mas com “mãos”: abre o repositório, escreve código, testa e abre o pedido de revisão. Você usa em <a href="https://claude.ai/code" target="_blank" rel="noopener">claude.ai/code</a>, pelo navegador ou pelo celular.</p></div>
+        <div class="card verm"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h6l2 2h10v10H3z"/></svg></div>
+          <h3>Repositório (repo)</h3><p>A pasta da empresa na nuvem, com o histórico de cada mudança: quem fez, quando e o quê. O nosso se chama <code>kithara-tech/assintota</code>.</p></div>
+        <div class="card"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg></div>
+          <h3>GitHub</h3><p>O site onde os repositórios moram. É como um Google Drive para código, com controle de versão e revisão. Você precisa de uma conta lá.</p></div>
+        <div class="card verm"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="9" r="2"/><path d="M6 8v8M18 11c0 4-6 3-10 6"/></svg></div>
+          <h3>Branch</h3><p>Uma cópia de rascunho. Você (e o Claude) mexem à vontade nela; o site oficial continua igual até alguém aprovar.</p></div>
+        <div class="card"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M8 12h8M12 8v8"/></svg></div>
+          <h3>Pull Request (PR)</h3><p>O pedido “revisa e aprova minha mudança?”. Mostra exatamente o que mudou e tem um espaço de comentários. Cada tarefa sua vira um PR.</p></div>
+        <div class="card verm"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div>
+          <h3>Preview e merge</h3><p><b>Preview</b>: link temporário para ver sua mudança funcionando antes de aprovar. <b>Merge</b>: o Pablo aprovou e a mudança entrou no oficial.</p></div>
+      </div>
+    </section>
+
+    <!-- COMBINADOS -->
+    <section id="combinados">
+      <div class="rotulo">Combinados</div>
+      <h2>4 regras, e você não quebra nada</h2>
+      <div class="regras">
+        <div class="regra sim"><div class="s">✓</div><div><b>Sua pasta é sua.</b> Você mexe em <code>testes/<span class="v-slug">seu-nome</span>/</code>. O resto do repositório, só com o Pablo junto.</div></div>
+        <div class="regra sim"><div class="s">✓</div><div><b>Sempre por PR.</b> Nada vai direto para o ar: o Claude abre o PR, o Pablo aprova.</div></div>
+        <div class="regra nao"><div class="s">!</div><div><b>Tudo aprovado fica público.</b> O site não tem senha. Só foto e texto que podem estar na internet.</div></div>
+        <div class="regra nao"><div class="s">✕</div><div><b>Nunca dado sensível.</b> Nada de dado de cliente, contrato, número financeiro, senha ou print de conversa privada.</div></div>
+      </div>
+    </section>
+
+    <!-- ETAPA 1 -->
+    <section id="e1">
+      <div class="rotulo">Passo a passo</div>
+      <h2>Agora é com você</h2>
+      <div class="etapa" data-etapa="e1">
+        <div class="etapa-top"><span class="etapa-n">1</span><h3>Criar as contas</h3><span class="tempo">~10 min</span></div>
+        <p>Duas contas: o Claude (para a IA) e o GitHub (onde o código mora).</p>
+        <ul class="check">
+          <li><label><input type="checkbox" data-k="e1-claude"><span>Tenho o Claude no plano pago (Pro ou acima)<small>O Claude Code não existe no plano grátis.</small></span></label>
+            <div class="acoes"><a class="btn sec" href="https://claude.ai/upgrade" target="_blank" rel="noopener">Ver planos do Claude ↗</a></div></li>
+          <li><label><input type="checkbox" data-k="e1-github"><span>Criei minha conta no GitHub<small>Use o e-mail que você mais usa. Escolha um nome de usuário simples, ex.: <code>danielcarvalho</code>.</small></span></label>
+            <div class="acoes"><a class="btn sec" href="https://github.com/signup" target="_blank" rel="noopener">Criar conta no GitHub ↗</a></div></li>
+          <li><label><input type="checkbox" data-k="e1-2fa"><span>Ativei a verificação em duas etapas no GitHub (recomendado)<small>O GitHub costuma pedir isso nos primeiros dias. Use um app autenticador ou SMS.</small></span></label>
+            <div class="acoes"><a class="btn sec" href="https://github.com/settings/security" target="_blank" rel="noopener">Abrir segurança do GitHub ↗</a></div></li>
+          <li><label><input type="checkbox" data-k="e1-zap"><span>Mandei meu nome de usuário para o Pablo</span></label>
+            <div class="acoes"><input id="gh-user" placeholder="seu usuário do GitHub" style="min-height:44px;border:1px solid var(--regua);border-radius:999px;padding:0 14px;font:600 .9rem var(--f-texto);background:var(--papel);color:var(--grafite);min-width:0;flex:1 1 180px">
+            <a class="btn zap" id="zap-user" href="#" target="_blank" rel="noopener">Mandar no WhatsApp ↗</a></div></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ETAPA 2 -->
+    <section id="e2">
+      <div class="etapa" data-etapa="e2">
+        <div class="etapa-top"><span class="etapa-n">2</span><h3>Entrar na equipe do GitHub</h3><span class="tempo">~3 min</span></div>
+        <p>O Pablo te convida para a organização <code>kithara-tech</code>. O convite chega no seu e-mail (olhe o spam também).</p>
+        <ul class="check">
+          <li><label><input type="checkbox" data-k="e2-aceitei"><span>Aceitei o convite<small>Se não achar o e-mail, o botão abaixo abre o convite direto.</small></span></label>
+            <div class="acoes"><a class="btn sec" href="https://github.com/orgs/kithara-tech/invitation" target="_blank" rel="noopener">Abrir convite ↗</a></div></li>
+          <li><label><input type="checkbox" data-k="e2-abre"><span>Consigo abrir o repositório da Assíntota<small>Se aparecer “404”, o convite ainda não foi aceito ou não chegou: avise o Pablo.</small></span></label>
+            <div class="acoes"><a class="btn sec" href="https://github.com/kithara-tech/assintota" target="_blank" rel="noopener">Abrir kithara-tech/assintota ↗</a></div></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ETAPA 3 -->
+    <section id="e3">
+      <div class="etapa" data-etapa="e3">
+        <div class="etapa-top"><span class="etapa-n">3</span><h3>Deixar o seu Claude com a sua cara</h3><span class="tempo">~10 min</span></div>
+        <p>Três ajustes que fazem o Claude falar a sua língua e enxergar as ferramentas que a empresa usa.</p>
+        <ul class="check">
+          <li><label><input type="checkbox" data-k="e3-pref"><span>Colei minhas preferências no Claude<small>Nas configurações do Claude, procure o campo de preferências pessoais (instruções sobre você) e cole o texto abaixo. Vale para todas as conversas.</small></span></label>
+            <div class="prompt"><div class="prompt-top"><span>Cole em <b class="onde">Configurações do Claude · preferências</b></span><button class="copiar">Copiar</button></div>
+<pre>Meu nome é <span class="v-nome nome-var">[seu nome]</span>. Não sou da área de tecnologia; trabalho com comercial e marketing na Assíntota (empresa de otimização e software para a indústria, braço da Kithara).
+Fale comigo em português simples, com analogias do dia a dia, um passo por vez. Quando usar uma palavra técnica, explique em meia linha. Sempre termine dizendo qual é o meu próximo passo.
+Se eu pedir algo arriscado (apagar coisas, enviar mensagem para alguém, mexer em dinheiro ou dado de cliente), me avise antes e peça confirmação.</pre></div></li>
+          <li><label><input type="checkbox" data-k="e3-con"><span>Conectei as ferramentas do dia a dia (conectores)<small>Conectores deixam o Claude ler e usar suas outras contas. Você faz login uma vez e pode desligar quando quiser.</small></span></label>
+            <div class="conectores">
+              <div class="con"><div><b>Google Drive</b><span>achar e ler os documentos da empresa</span></div><span class="tag forte">recomendado</span></div>
+              <div class="con"><div><b>Gmail</b><span>ler e-mails de lead e rascunhar respostas</span></div><span class="tag forte">recomendado</span></div>
+              <div class="con"><div><b>Google Agenda</b><span>marcar calls com leads</span></div><span class="tag forte">recomendado</span></div>
+              <div class="con"><div><b>Trello</b><span>nossos quadros “Assíntota” e “Funil de prospecção”</span></div><span class="tag">quando for usar</span></div>
+            </div>
+            <div class="acoes"><a class="btn sec" href="https://claude.ai/customize/connectors" target="_blank" rel="noopener">Abrir conectores do Claude ↗</a></div></li>
+          <li><label><input type="checkbox" data-k="e3-teste"><span>Testei o Claude com esta pergunta</span></label>
+            <div class="prompt"><div class="prompt-top"><span>Cole no <b class="onde">chat do Claude</b> (claude.ai)</span><button class="copiar">Copiar</button></div>
+<pre>Vou começar a usar o Claude Code para mexer no site da minha empresa sem saber programar. Me explica, com uma analogia de vendas, o que são branch, Pull Request, preview e merge, e por que esse processo me protege de quebrar alguma coisa. Máximo 10 linhas.</pre></div></li>
+        </ul>
+        <div class="dica"><b>E plugins?</b> Você não precisa instalar nenhum agora. O “plugin” da empresa já vem dentro do repositório: um arquivo de regras (<code>CLAUDE.md</code>) que o Claude Code lê sozinho toda vez que abre a Assíntota. É por isso que ele já sabe onde mexer, as cores da marca e quando parar.</div>
+      </div>
+    </section>
+
+    <!-- ETAPA 4 -->
+    <section id="e4">
+      <div class="etapa" data-etapa="e4">
+        <div class="etapa-top"><span class="etapa-n">4</span><h3>Abrir o Claude Code e conectar o GitHub</h3><span class="tempo">~5 min</span></div>
+        <p>Feito uma vez só. Na primeira vez, o próprio Claude Code te guia.</p>
+        <ul class="check">
+          <li><label><input type="checkbox" data-k="e4-abri"><span>Abri o Claude Code e entrei com a minha conta do Claude</span></label>
+            <div class="acoes"><a class="btn" href="https://claude.ai/code" target="_blank" rel="noopener">Abrir claude.ai/code ↗</a></div></li>
+          <li><label><input type="checkbox" data-k="e4-gh"><span>Conectei o GitHub<small>Ele vai pedir para instalar o “Claude GitHub App” e dar acesso aos repositórios. Autorize, incluindo a organização <code>kithara-tech</code> se ela aparecer na lista.</small></span></label></li>
+          <li><label><input type="checkbox" data-k="e4-repo"><span>Escolhi o repositório <code>kithara-tech/assintota</code><small>Se ele não aparecer, volte à etapa 2: o convite precisa estar aceito.</small></span></label></li>
+        </ul>
+        <div class="dica"><b>Também funciona no celular:</b> no app do Claude dá para acompanhar e responder o Claude Code. Para a primeira vez, prefira o computador.</div>
+      </div>
+    </section>
+
+    <!-- ETAPA 5 -->
+    <section id="e5">
+      <div class="etapa" data-etapa="e5">
+        <div class="etapa-top"><span class="etapa-n">5</span><h3>Sua primeira tarefa de código</h3><span class="tempo">~10 min</span></div>
+        <p>Uma página sua no site da empresa: foto, nome, o que você faz e um botão de contato. O Claude parte de um modelo pronto, na identidade da Assíntota.</p>
+        <ul class="check">
+          <li><label><input type="checkbox" data-k="e5-prompt"><span>Colei este pedido no Claude Code</span></label>
+            <div class="prompt"><div class="prompt-top"><span>Cole no <b class="onde">Claude Code</b> (claude.ai/code)</span><button class="copiar">Copiar</button></div>
+<pre>Começa o onboarding. Meu nome é <span class="v-nome nome-var">[seu nome]</span>. Não sou técnico: me guia um passo por vez e me explica o que você está fazendo.
+
+Missão 1: criar a minha página em testes/<span class="v-slug nome-var">seu-nome</span>/ a partir do modelo testes/modelo/, com:
+- minha foto (vou anexar quando você pedir)
+- meu nome e meu papel na Assíntota
+- uma frase sobre o que eu faço e por que isso importa para o cliente (me faça 2 perguntas e escreva você)
+- o botão "Falar com a gente"
+
+Siga as regras do CLAUDE.md. No final, me mande o link do Pull Request e me diga onde vai aparecer o preview.</pre></div></li>
+          <li><label><input type="checkbox" data-k="e5-foto"><span>Mandei minha foto quando ele pediu<small>Uma foto de rosto, de preferência quadrada. Lembra: vai ficar pública.</small></span></label></li>
+          <li><label><input type="checkbox" data-k="e5-pr"><span>O Claude me mandou o link do PR<small>Algo como <code>github.com/kithara-tech/assintota/pull/12</code>.</small></span></label></li>
+        </ul>
+        <div class="dica"><b>Ele vai pedir permissão?</b> Às vezes o Claude Code mostra um botão para aprovar um passo (ex.: rodar um comando ou criar a branch). Se o pedido for sobre a sua pasta em <code>testes/</code>, pode aprovar. Se for algo fora disso, pergunte a ele “por que você precisa disso?”.</div>
+      </div>
+    </section>
+
+    <!-- ETAPA 6 -->
+    <section id="e6">
+      <div class="etapa" data-etapa="e6">
+        <div class="etapa-top"><span class="etapa-n">6</span><h3>Conferir o que você fez</h3><span class="tempo">~5 min</span></div>
+        <p>Abra o link do PR. Em ~2 minutos aparece um comentário com o <b>link de preview</b> (com QR code, dá para abrir no celular).</p>
+        <ul class="check">
+          <li><label><input type="checkbox" data-k="e6-pr"><span>Abri o PR e vi a lista do que mudou<small>Aba “Files changed”: em verde, o que entrou. Não precisa entender o código.</small></span></label></li>
+          <li><label><input type="checkbox" data-k="e6-prev"><span>Abri o preview e vi minha página funcionando<small>Endereço do tipo <code>…/assintota/pr-preview/pr-12/testes/<span class="v-slug">seu-nome</span>/</code></small></span></label></li>
+          <li><label><input type="checkbox" data-k="e6-ajuste"><span>Pedi pelo menos um ajuste ao Claude<small>Ex.: “deixa a frase mais curta” ou “troca a cor do botão para o vermelho da marca”. Ele atualiza o mesmo PR e o preview muda sozinho.</small></span></label></li>
+          <li><label><input type="checkbox" data-k="e6-zap"><span>Mandei o link do PR para o Pablo revisar</span></label>
+            <div class="acoes"><input id="pr-link" placeholder="cole o link do PR" style="min-height:44px;border:1px solid var(--regua);border-radius:999px;padding:0 14px;font:600 .9rem var(--f-texto);background:var(--papel);color:var(--grafite);min-width:0;flex:1 1 180px">
+            <a class="btn zap" id="zap-pr" href="#" target="_blank" rel="noopener">Mandar no WhatsApp ↗</a></div></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ETAPA 7 -->
+    <section id="e7">
+      <div class="etapa" data-etapa="e7">
+        <div class="etapa-top"><span class="etapa-n">7</span><h3>Está no ar</h3><span class="tempo">~2 min</span></div>
+        <p>Quando o Pablo aprovar (merge), sua página vai para o site oficial em cerca de um minuto.</p>
+        <ul class="check">
+          <li><label><input type="checkbox" data-k="e7-merge"><span>O Pablo aprovou meu PR</span></label></li>
+          <li><label><input type="checkbox" data-k="e7-ar"><span>Abri minha página no site oficial</span></label>
+            <div class="acoes"><a class="btn" id="link-final" href="../testes/" target="_blank" rel="noopener">Abrir minha página ↗</a></div></li>
+        </ul>
+      </div>
+      <div class="fim" id="fim">
+        <div class="selo" id="fim-selo">Falta pouco</div>
+        <h3 id="fim-titulo">Complete as 7 etapas</h3>
+        <p id="fim-texto">Quando todos os itens estiverem marcados, você terá feito o processo completo que um dev faz todo dia.</p>
+      </div>
+    </section>
+
+    <!-- MISSÕES -->
+    <section id="missoes">
+      <div class="rotulo">Depois do primeiro PR</div>
+      <h2>Próximas missões</h2>
+      <p class="lead">Cada missão é um PR novo. Mesma rotina: pedir, conferir o preview, mandar para o Pablo.</p>
+      <div class="missoes">
+        <details class="missao"><summary><span class="n">02</span><b>Design: escolher entre 3 visuais</b><span class="mais">+</span></summary>
+          <div class="corpo"><p>Você aprende a pedir variações e decidir vendo, não imaginando.</p>
+            <div class="prompt"><div class="prompt-top"><span>Cole no <b class="onde">Claude Code</b></span><button class="copiar">Copiar</button></div>
+<pre>Missão 2 do onboarding. Na minha página em testes/<span class="v-slug nome-var">seu-nome</span>/, crie 3 versões visuais (a atual + 2 caminhos novos) com um seletor no topo para eu alternar entre elas. Use só as cores e fontes de marca/tokens.css e siga o DESIGN.md. Pensado primeiro para celular. Abra um PR novo.</pre></div></div></details>
+        <details class="missao"><summary><span class="n">03</span><b>Peça de venda de uma tela</b><span class="mais">+</span></summary>
+          <div class="corpo"><p>Uma página para mandar a um lead depois da call: a dor dele, o que a Assíntota faz e o próximo passo.</p>
+            <div class="prompt"><div class="prompt-top"><span>Cole no <b class="onde">Claude Code</b></span><button class="copiar">Copiar</button></div>
+<pre>Missão 3 do onboarding. Crie testes/<span class="v-slug nome-var">seu-nome</span>/proposta-exemplo/ : uma página de uma tela para um lead FICTÍCIO (indústria de alimentos com problema de estoque). Estrutura: a dor dele em uma frase, o que a Assíntota faz (Diagnóstico → Modelo → Piloto → Escala), um resultado esperado e um botão para marcar conversa. Antes de escrever, me faça 3 perguntas sobre o tom. Nada de nome de cliente real. Abra um PR.</pre></div></div></details>
+        <details class="missao"><summary><span class="n">04</span><b>Automatizar um processo chato</b><span class="mais">+</span></summary>
+          <div class="corpo"><p>Pense numa tarefa que você repete toda semana. O Claude primeiro escreve o plano; constrói só depois do Pablo aprovar.</p>
+            <div class="prompt"><div class="prompt-top"><span>Cole no <b class="onde">Claude Code</b></span><button class="copiar">Copiar</button></div>
+<pre>Missão 4 do onboarding. Quero automatizar este processo: [descreva aqui, ex.: "toda vez que um lead responde o e-mail, eu copio nome, empresa e dor para um card no Trello"].
+Antes de construir qualquer coisa, escreva testes/<span class="v-slug nome-var">seu-nome</span>/automacao.md com: como é hoje (passo a passo), quanto tempo eu gasto, a proposta de automação, quais acessos seriam necessários e os riscos. Abra um PR só com esse plano para o Pablo avaliar.</pre></div></div></details>
+      </div>
+    </section>
+
+    <!-- AJUDA -->
+    <section id="ajuda">
+      <div class="rotulo">Se travar</div>
+      <h2>Travou? Normal. Faça isto.</h2>
+      <p class="lead">Não tente adivinhar. Peça ao Claude um relatório e mande para o Pablo: ele resolve em minutos com essas informações.</p>
+      <div class="prompt"><div class="prompt-top"><span>Cole no <b class="onde">Claude Code</b> (ou no chat, se o Code nem abrir)</span><button class="copiar">Copiar</button></div>
+<pre>Cria o relatório de ajuda. Em testes/<span class="v-slug nome-var">seu-nome</span>/AJUDA.md, escreva: o que eu queria fazer, o que tentamos, a mensagem de erro exata (copiada), o que você acha que é o problema e o que o Pablo precisa fazer. Abra um PR com esse arquivo e me mande o link. Se você não conseguir criar arquivo, escreva o relatório aqui na conversa para eu copiar.</pre></div>
+      <div class="acoes"><a class="btn zap" id="zap-ajuda" href="#" target="_blank" rel="noopener">Pedir ajuda ao Pablo no WhatsApp ↗</a></div>
+
+      <div class="faq">
+        <details><summary>O repositório não aparece no Claude Code</summary><p>Seu convite da etapa 2 não foi aceito, ou o GitHub conectado no Claude Code é outra conta. Confira se você consegue abrir github.com/kithara-tech/assintota logado.</p></details>
+        <details><summary>O preview não apareceu no PR</summary><p>Espere 3 minutos e recarregue a página do PR. Se continuar sem o comentário com o link, mande o PR para o Pablo: às vezes a automação precisa de um empurrão.</p></details>
+        <details><summary>O Claude quer mexer fora da minha pasta</summary><p>Diga “não, fique só em testes/<span class="v-slug">seu-nome</span>/” e, se for necessário mesmo, peça o relatório de ajuda.</p></details>
+        <details><summary>Fiz algo errado. Quebrei o site?</summary><p>Não. Enquanto o Pablo não aprovar, nada muda no site oficial. E tudo tem histórico: dá para voltar qualquer coisa.</p></details>
+        <details><summary>Acabou o meu limite de uso do Claude</summary><p>O plano tem limite por período. Espere ele renovar (o Claude mostra quando) e continue de onde parou: a conversa e o PR ficam salvos.</p></details>
+      </div>
+    </section>
+
+    <footer>
+      Assíntota, by Kithara — do modelo ao chão de fábrica. Dúvidas: Pablo (CTO).<br>
+      <button class="btn sec mt" id="zerar" type="button">Zerar meu progresso</button>
+    </footer>
+  </main>
+</div>
+
+<div class="gaveta" id="gaveta"><div class="fundo"></div></div>
+<div class="toast" id="toast">Copiado</div>
+
+<script>
+(function(){
+  var PABLO = '5512991745185';
+  var KEY = 'assintota-onboarding-v1';
+  var estado = {};
+  try { estado = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch(e) { estado = {}; }
+  function salvar(){ try { localStorage.setItem(KEY, JSON.stringify(estado)); } catch(e) {} }
+
+  var $ = function(s, c){ return (c||document).querySelector(s); };
+  var $$ = function(s, c){ return Array.prototype.slice.call((c||document).querySelectorAll(s)); };
+
+  // ---------- visual ----------
+  function aplicaVisual(v){
+    var root = document.documentElement;
+    root.setAttribute('data-theme', v === 'noite' ? 'dark' : 'light');
+    if (v === 'planta') root.setAttribute('data-visual', 'planta'); else root.removeAttribute('data-visual');
+    $$('.visuais button').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.v === v ? 'true' : 'false'); });
+    estado.visual = v; salvar();
+  }
+  $$('.visuais button').forEach(function(b){ b.addEventListener('click', function(){ aplicaVisual(b.dataset.v); }); });
+  aplicaVisual(estado.visual || 'papel');
+
+  // ---------- nome ----------
+  function slug(s){
+    return (s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().trim()
+      .replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
+  }
+  var inNome = $('#nome');
+  function aplicaNome(){
+    var n = (estado.nome || '').trim();
+    var s = slug(n) || 'seu-nome';
+    $$('.v-nome').forEach(function(e){ e.textContent = n || '[seu nome]'; });
+    $$('.v-slug').forEach(function(e){ e.textContent = s; });
+    $('#link-final').href = '../testes/' + (slug(n) ? s + '/' : '');
+    atualizaZap();
+  }
+  inNome.value = estado.nome || '';
+  inNome.addEventListener('input', function(){ estado.nome = inNome.value; salvar(); aplicaNome(); });
+
+  // ---------- whatsapp ----------
+  var inUser = $('#gh-user'), inPR = $('#pr-link');
+  inUser.value = estado.ghUser || ''; inPR.value = estado.prLink || '';
+  function zap(t){ return 'https://wa.me/' + PABLO + '?text=' + encodeURIComponent(t); }
+  function atualizaZap(){
+    var n = (estado.nome || '').trim() || '(seu nome)';
+    $('#zap-user').href = zap('Oi Pablo! Aqui é ' + n + ', estou no onboarding da Assíntota. Meu usuário do GitHub é: ' + ((estado.ghUser||'').trim() || '(coloque aqui)') + '. Pode me convidar na kithara-tech?');
+    $('#zap-pr').href = zap('Pablo, fiz minha primeira tarefa no onboarding! PR para revisar: ' + ((estado.prLink||'').trim() || '(cole o link aqui)'));
+    $('#zap-ajuda').href = zap('Pablo, travei no onboarding da Assíntota. Segue o relatório de ajuda: ');
+  }
+  inUser.addEventListener('input', function(){ estado.ghUser = inUser.value; salvar(); atualizaZap(); });
+  inPR.addEventListener('input', function(){ estado.prLink = inPR.value; salvar(); atualizaZap(); });
+
+  // ---------- checklist ----------
+  estado.checks = estado.checks || {};
+  var boxes = $$('ul.check input[type=checkbox]');
+  boxes.forEach(function(b){
+    b.checked = !!estado.checks[b.dataset.k];
+    b.addEventListener('change', function(){ estado.checks[b.dataset.k] = b.checked; salvar(); progresso(true); });
+  });
+  var jaComemorou = false;
+  function progresso(interagiu){
+    var feitos = boxes.filter(function(b){ return b.checked; }).length;
+    var pct = Math.round(100 * feitos / boxes.length);
+    $('#barra').style.width = pct + '%';
+    $('#pct').textContent = pct + '%';
+    $$('.etapa').forEach(function(et){
+      var bs = $$('input[type=checkbox]', et);
+      var ok = bs.length && bs.every(function(b){ return b.checked; });
+      et.classList.toggle('completa', ok);
+      $$('a[data-etapa="' + et.dataset.etapa + '"]').forEach(function(a){ a.classList.toggle('feito', ok); });
+    });
+    var fim = $('#fim');
+    if (feitos === boxes.length){
+      fim.classList.add('ganhou');
+      $('#fim-selo').textContent = 'Onboarding concluído';
+      $('#fim-titulo').textContent = 'Você colocou código no ar' + ((estado.nome||'').trim() ? ', ' + estado.nome.trim() : '') + '.';
+      $('#fim-texto').textContent = 'Pediu, revisou, ajustou e publicou: o mesmo ciclo de um dev. Agora escolha a próxima missão.';
+      if (interagiu && !jaComemorou){ confete(); jaComemorou = true; }
+    } else {
+      fim.classList.remove('ganhou');
+      $('#fim-selo').textContent = feitos ? 'Faltam ' + (boxes.length - feitos) + ' itens' : 'Falta pouco';
+      $('#fim-titulo').textContent = 'Complete as 7 etapas';
+      $('#fim-texto').textContent = 'Quando todos os itens estiverem marcados, você terá feito o processo completo que um dev faz todo dia.';
+    }
+  }
+  function confete(){
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var fim = $('#fim'), cores = ['#F3F1EC','#93B2F0','#EE8E7E','#ffffff'];
+    for (var i = 0; i < 40; i++){
+      var c = document.createElement('i'); c.className = 'confete';
+      c.style.left = Math.random()*100 + '%'; c.style.background = cores[i % cores.length];
+      c.style.animationDelay = (Math.random()*0.6) + 's';
+      fim.appendChild(c); setTimeout(function(el){ el.remove(); }, 3200, c);
+    }
+  }
+
+  // ---------- copiar ----------
+  var toast = $('#toast'), tt;
+  function avisa(t){ toast.textContent = t; toast.classList.add('on'); clearTimeout(tt); tt = setTimeout(function(){ toast.classList.remove('on'); }, 1600); }
+  $$('.copiar').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var texto = $('pre', btn.closest('.prompt')).innerText.trim();
+      function ok(){ btn.textContent = 'Copiado ✓'; btn.classList.add('ok'); avisa('Copiado. Agora é só colar.'); setTimeout(function(){ btn.textContent = 'Copiar'; btn.classList.remove('ok'); }, 1800); }
+      function fallback(){
+        var ta = document.createElement('textarea'); ta.value = texto; ta.style.position='fixed'; ta.style.opacity='0';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); ok(); } catch(e){ avisa('Selecione o texto e copie'); }
+        ta.remove();
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(texto).then(ok, fallback); else fallback();
+      if (!(estado.nome||'').trim()) avisa('Dica: preencha seu nome lá em cima');
+    });
+  });
+
+  // ---------- sumário ativo + gaveta ----------
+  var links = $$('#sumario a');
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if (e.isIntersecting){ links.forEach(function(a){ a.classList.toggle('ativo', a.getAttribute('href') === '#' + e.target.id); }); } });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    $$('main section[id]').forEach(function(s){ io.observe(s); });
+  }
+  var gaveta = $('#gaveta');
+  $('#abrir-sumario').addEventListener('click', function(){
+    if (!$('nav', gaveta)){ var clone = $('#sumario').cloneNode(true); clone.removeAttribute('id'); gaveta.appendChild(clone); }
+    var nav = $('nav', gaveta);
+    nav.querySelector('#pct') && (nav.querySelector('#pct').textContent = $('#pct').textContent);
+    $$('a', nav).forEach(function(a, i){ a.className = links[i].className; a.onclick = function(){ gaveta.classList.remove('aberta'); }; });
+    gaveta.classList.add('aberta');
+  });
+  $('.fundo', gaveta).addEventListener('click', function(){ gaveta.classList.remove('aberta'); });
+
+  $('#zerar').addEventListener('click', function(){
+    estado = { visual: estado.visual }; salvar();
+    boxes.forEach(function(b){ b.checked = false; });
+    inNome.value = ''; inUser.value = ''; inPR.value = '';
+    jaComemorou = false; aplicaNome(); progresso(false); avisa('Progresso zerado');
+  });
+
+  aplicaNome(); progresso(false);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+# Prévia de cada Pull Request: publica o PR em
+#   https://kithara-tech.github.io/assintota-site/pr-preview/pr-<N>/
+# e comenta o link no PR. Some quando o PR fecha.
+# ATENÇÃO: a prévia também é PÚBLICA (mesma regra do pages.yml).
+name: Preview do PR
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, closed]
+
+permissions:
+  contents: write        # escrever na branch gh-pages
+  pull-requests: write   # comentar o link da prévia no PR
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  preview:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Montar pasta do site
+        if: github.event.action != 'closed'
+        run: |
+          python scripts/mapa.py --checa
+          mkdir -p _site
+          cp -r app dados artefatos marca onboarding testes _site/
+          cp index.html README.md DESIGN.md MAPA.md _site/
+      - uses: rossjrw/pr-preview-action@v1
+        with:
+          source-dir: _site
+          preview-branch: gh-pages
+          umbrella-dir: pr-preview
