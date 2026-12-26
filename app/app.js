@@ -210,7 +210,7 @@
   function tudo() { geral(); artefatos(); mapaArquivos(); if ($('#kanban')) { pendencias(); tabelaLinks(); } identidade(); }
 
   /* ---------- carga ---------- */
-  fetch(RAIZ + 'dados/catalogo.json?v=dd9e9e5', { cache: 'no-store' })
+  fetch(RAIZ + 'dados/catalogo.json?v=6d634bf', { cache: 'no-store' })
     .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
     .then(function (c) {
       cat = c;
