@@ -64,7 +64,8 @@ def arquivos_versionados():
 ARQUIVOS = {
     "README.md": "porta de entrada: o que é a Assíntota e como usar este repositório",
     "DESIGN.md": "identidade visual: conceito, cor, tipo, logo, aplicações, divergências",
-    "CLAUDE.md": "regras para agentes: privacidade e como arquivar artefato novo",
+    "AGENTS.md": "regras para agentes: privacidade e como arquivar artefato novo",
+    "CLAUDE.md": "aponta para o AGENTS.md",
     "links.json": "links externos (Drive, Trello); editável pelo painel",
     "pendencias.json": "decisões e tarefas abertas; editável pelo painel",
     ".gitignore": "o que nunca entra no git",

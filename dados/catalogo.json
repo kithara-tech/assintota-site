@@ -272,9 +272,14 @@
    "descricao": "o que nunca entra no git"
   },
   {
-   "caminho": "CLAUDE.md",
+   "caminho": "AGENTS.md",
    "bytes": 1393,
    "descricao": "regras para agentes: privacidade e como arquivar artefato novo"
+  },
+  {
+   "caminho": "CLAUDE.md",
+   "bytes": 11,
+   "descricao": "aponta para o AGENTS.md"
   },
   {
    "caminho": "DESIGN.md",
@@ -688,7 +693,7 @@
   },
   {
    "caminho": "scripts/mapa.py",
-   "bytes": 9621,
+   "bytes": 9665,
    "descricao": "gera dados/catalogo.json e MAPA.md; --checa é o que a CI roda"
   }
  ]
